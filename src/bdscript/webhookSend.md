@@ -3,7 +3,7 @@ Sends message as the webhook.
 
 ## Syntax
 ```
-$webhookSend[Webhook URL;(Content;Title;Title URL;Description;Color hex;Author;Author icon URL;Footer;Footer icon URL;Thumbnail URL;Image URL;Add timestamp?)]
+$webhookSend[Webhook URL;(Content;Title;Title URL;Description;Color hex;Author;Author icon URL;Footer;Footer icon URL;Thumbnail URL;Image URL;Add timestamp?;Thread ID;Post title;Return ID)]
 ```
 
 ### Parameters
@@ -21,6 +21,9 @@ $webhookSend[Webhook URL;(Content;Title;Title URL;Description;Color hex;Author;A
 - `Thumbnail` `(Type: URL || Flag: Vacantable)`: The image to set as the thumbnail.
 - `Image` `(Type: URL || Flag: Vacantable)`: The image that appears above the footer.
 - `Add timestamp?` `(Type: Bool || Flag: Vacantable)`: Adds a timestamp to the footer.
+- `Thread ID` `(Type: Snowflake || Flag: Vacantable)`: Sends the message into this thread or forum post of the webhook's channel.
+- `Post title` `(Type: String || Flag: Vacantable)`: When the webhook belongs to a forum or media channel, creates a new post with this title, up to 100 characters. Use either `Thread ID` or `Post title`, not both.
+- `Return ID` `(Type: Bool || Flag: Vacantable)`: If set to `yes`, sends the message right away and returns its ID, instead of sending it at the end of the command.
 
 ## Example
 ```
@@ -54,5 +57,5 @@ How [`$webhookCreate[]`](./webhookCreate.md), [`$channelID`](./channelID.md) and
 ```
 
 ```admonish info title="Read more"
-For more information, read the the [Webhooks Guide](../guides/general/webhooks.md).
+For more information, read the [Webhooks Guide](../guides/general/webhooks.md).
 ```

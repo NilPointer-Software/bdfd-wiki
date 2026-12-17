@@ -31,6 +31,9 @@ You can't have multiple containers and [sections](./addSection.md) **with the sa
 ## Container Components
 - [`$addTextDisplay[]`](./addTextDisplay.md)
 - [`$addSeparator[]`](./addSeparator.md)
+- [`$addMediaGallery[]`](./addMediaGallery.md)
+- [`$addActionRow[]`](./addActionRow.md)
+- [`$addFile[]`](./addFile.md)
 
 ## Example
 ```

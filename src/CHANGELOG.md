@@ -8,6 +8,313 @@
 
 # 2026
 
+## December
+Added component functions:
+- Added `$deleteFollowUp[]`
+- Added `$editComponents[]`
+- Added `$editFollowUp[]`
+- Added `$followUp[]`
+- Added `$interactionData[]`
+- Added `$responseMode[]`
+- Added `$sendComponents[]`
+
+Added canvas functions:
+- Added `$canvasAttach[]`
+- Added `$canvasAvatar[]`
+- Added `$canvasBlur[]`
+- Added `$canvasCircle[]`
+- Added `$canvasCreate[]`
+- Added `$canvasEmoji[]`
+- Added `$canvasGradient[]`
+- Added `$canvasImage[]`
+- Added `$canvasLine[]`
+- Added `$canvasMeasureText[]`
+- Added `$canvasProgressBar[]`
+- Added `$canvasRect[]`
+- Added `$canvasText[]`
+- Added `$canvasWrapText[]`
+
+Added user functions:
+- Added `$memberData[]`
+- Added `$searchMembers[]`
+- Added `$userData[]`
+
+Added moderation functions:
+- Added `$auditLog[]`
+- Added `$bulkBan[]`
+- Added `$bulkUnban[]`
+- Added `$listBans[]`
+- Added `$listTimedOut[]`
+- Added `$prune[]`
+- Added `$pruneCount[]`
+- Added `$setMemberFlags[]`
+- Added `$unbanAll[]`
+
+Added AutoMod functions:
+- Added `$addAutoModAction[]`
+- Added `$addAutoModKeyword[]`
+- Added `$autoModExempt[]`
+- Added `$autoModRules[]`
+- Added `$createAutoModRule[]`
+- Added `$deleteAutoModRule[]`
+- Added `$newAutoModRule[]`
+
+Added channel functions:
+- Added `$channelData[]`
+- Added `$deleteChannelPerms[]`
+- Added `$followChannel[]`
+
+Added voice functions:
+- Added `$addSoundboardSound[]`
+- Added `$deleteSoundboardSound[]`
+- Added `$disconnectMember[]`
+- Added `$endStage[]`
+- Added `$inviteToSpeak[]`
+- Added `$modifyVoiceChannel[]`
+- Added `$moveMember[]`
+- Added `$serverDeafen[]`
+- Added `$serverMute[]`
+- Added `$setVoiceStatus[]`
+- Added `$soundboardSounds[]`
+- Added `$stageTopic[]`
+- Added `$startStage[]`
+- Added `$voiceChannelID[]`
+- Added `$voiceDeafenAll[]`
+- Added `$voiceKickAll[]`
+- Added `$voiceMembers[]`
+- Added `$voiceMoveAll[]`
+- Added `$voiceMuteAll[]`
+- Added `$voicePullAll[]`
+- Added `$voiceUndeafenAll[]`
+- Added `$voiceUnmuteAll[]`
+
+Added role functions:
+- Added `$hasAllRoles[]`
+- Added `$hasAnyRole[]`
+- Added `$roleData[]`
+- Added `$roleGradient[]`
+- Added `$roleIcon[]`
+- Added `$setRolePosition[]`
+
+Added bot functions:
+- Added `$listSlashCommands[]`
+- Added `$modifyBotMember[]`
+- Added `$setBotStatus[]`
+- Added `$slashCommandDescription[]`
+
+Added monetization functions:
+- Added `$consumeEntitlement[]`
+- Added `$hasEntitlement[]`
+- Added `$skus[]`
+- Added `$userEntitlements[]`
+
+Added server functions:
+- Added `$channelInvites[]`
+- Added `$createInvite[]`
+- Added `$deleteIntegration[]`
+- Added `$deleteInvite[]`
+- Added `$integrations[]`
+- Added `$listBoosters[]`
+- Added `$listBots[]`
+- Added `$modifyOnboarding[]`
+- Added `$modifyServer[]`
+- Added `$modifyWelcomeScreen[]`
+- Added `$onboarding[]`
+- Added `$pauseDMs[]`
+- Added `$pauseInvites[]`
+- Added `$serverData[]`
+- Added `$serverInvites[]`
+- Added `$serverWidget[]`
+- Added `$welcomeScreen[]`
+
+Added scheduled event functions:
+- Added `$createEvent[]`
+- Added `$deleteEvent[]`
+- Added `$eventData[]`
+- Added `$eventUsers[]`
+- Added `$modifyEvent[]`
+- Added `$serverEvents[]`
+
+Added text functions:
+- Added `$endsWith[]`
+- Added `$progressBar[]`
+- Added `$reverseText[]`
+- Added `$startsWith[]`
+
+Added math functions:
+- Added `$abbreviateNumber[]`
+- Added `$abs[]`
+- Added `$average[]`
+- Added `$bitwise[]`
+- Added `$clamp[]`
+- Added `$convertBase[]`
+- Added `$cosine[]`
+- Added `$factorial[]`
+- Added `$gcd[]`
+- Added `$isPrime[]`
+- Added `$lcm[]`
+- Added `$listSum[]`
+- Added `$logarithm[]`
+- Added `$mathConstant[]`
+- Added `$median[]`
+- Added `$percentage[]`
+- Added `$pow[]`
+- Added `$romanNumeral[]`
+- Added `$sign[]`
+- Added `$sine[]`
+- Added `$tangent[]`
+- Added `$toOrdinal[]`
+- Added `$truncate[]`
+
+Added random functions:
+- Added `$randomInt[]`
+- Added `$randomWeighted[]`
+
+Added time functions:
+- Added `$calendarWeek[]`
+- Added `$formatDuration[]`
+- Added `$parseDate[]`
+- Added `$weekday[]`
+
+Added message functions:
+- Added `$addMessageSticker[]`
+- Added `$deleteMessages[]`
+- Added `$forwardMessage[]`
+- Added `$getMessages[]`
+- Added `$pinnedMessages[]`
+- Added `$searchMessages[]`
+- Added `$silent`
+- Added `$suppressEmbeds[]`
+- Added `$triggerData[]`
+
+Added poll functions:
+- Added `$addPollAnswer[]`
+- Added `$endPoll[]`
+- Added `$newPoll[]`
+- Added `$pollResult[]`
+- Added `$pollVoters[]`
+
+Added thread functions:
+- Added `$activeThreads[]`
+- Added `$archivedThreads[]`
+- Added `$joinThread[]`
+- Added `$leaveThread[]`
+- Added `$threadMembers[]`
+
+Added forum functions:
+- Added `$addForumTag[]`
+- Added `$deleteForumTag[]`
+- Added `$forumTags[]`
+- Added `$modifyForum[]`
+- Added `$setPostTags[]`
+- Added `$startForumPost[]`
+
+Added emoji and reaction functions:
+- Added `$addAppEmoji[]`
+- Added `$appEmoji[]`
+- Added `$deleteAppEmoji[]`
+- Added `$emojiData[]`
+- Added `$modifyEmoji[]`
+- Added `$removeUserReaction[]`
+
+Added sticker functions:
+- Added `$modifySticker[]`
+- Added `$serverStickers[]`
+- Added `$stickerData[]`
+
+Added webhook functions:
+- Added `$channelWebhooks[]`
+- Added `$sendWebhookComponents[]`
+- Added `$webhookDeleteMessage[]`
+- Added `$webhookEditMessage[]`
+- Added `$webhookModify[]`
+
+Added error handling functions:
+- Added `$containerSuppressErrors[]`
+
+Added permission functions:
+- Added `$checkUserChannelPerms[]`
+
+Added JSON functions:
+- Added `$jsonArrayAppendJSON[]`
+- Added `$jsonArrayFind[]`
+- Added `$jsonArrayFindIndex[]`
+- Added `$jsonArrayRemove[]`
+- Added `$jsonArraySum[]`
+- Added `$jsonArrayUnshiftJSON[]`
+- Added `$jsonArrayUpdate[]`
+- Added `$jsonArrayUpdateJSON[]`
+- Added `$jsonArrayUpsert[]`
+- Added `$jsonKeys[]`
+- Added `$jsonSetJSON[]`
+
+## November
+Added component functions:
+- Added `$addCheckbox[]`
+- Added `$addCheckboxGroup[]`
+- Added `$addCheckboxGroupOption[]`
+- Added `$addFile[]`
+- Added `$addFileUpload[]`
+- Added `$addImageUpload[]`
+- Added `$addLabel[]`
+- Added `$addRadioGroup[]`
+- Added `$addRadioGroupOption[]`
+- Added `$addSelectDefaultValue[]`
+- Added `$inputValues[]`
+
+Added moderation functions:
+- Added `$banCount[]`
+
+Added channel functions:
+- Added `$channelPerms[]`
+- Added `$cloneChannel[]`
+
+Added server functions:
+- Added `$botCount[]`
+- Added `$findGuild[]`
+
+Added text functions:
+- Added `$findNumbers[]`
+
+Added message functions:
+- Added `$addAttachment[]`
+
+Added emoji and reaction functions:
+- Added `$deleteEmojis[]`
+- Added `$emojisFromMessage[]`
+- Added `$reactionCount[]`
+
+Added sticker functions:
+- Added `$addSticker[]`
+- Added `$deleteStickers[]`
+
+Added premium functions:
+- Added `$customImageCount`
+- Added `$customImageExists[]`
+- Added `$customImageURL[]`
+- Added `$deleteCustomImage[]`
+- Added `$saveUploadedImage[]`
+
+## September
+Added user functions:
+- Added `$getCreationDateTimestamp[]`
+
+Added role functions:
+- Added `$roleMembersList[]`
+
+Added permission functions:
+- Added `$checkChannelPerms[]`
+
+## April
+Added variable functions:
+- Added `$listVar[]`
+
+Added premium functions:
+- Added `$aiAgent[]`
+- Added `$aiDecide[]`
+- Added `$aiDecideWithCtx[]`
+- Added `$aiWithCtx[]`
+
 ## January
 Added Components V2 functions:
 - Added `$addTextDisplay[]`
@@ -15,7 +322,6 @@ Added Components V2 functions:
 - Added `$addContainer[]`
 - Added `$addSection[]`
 - Added `$addThumbnail[]`
-- Added `$addMediaGallery[]`
 - Added `$addMediaGallery[]`
 - Added `$addMediaGalleryItem[]`
 - Added `$addActionRow[]`
@@ -32,6 +338,15 @@ Added Components V2 functions:
 - Added `$getRoleSelectRoleID`
 - Added `$getRoleSelectRoleIDs`
 - Added `$getRoleSelectRoleCount`
+- Added `$addChannelSelect[]`
+- Added `$addStringSelect[]`
+- Added `$addStringSelectOption[]`
+- Added `$getChannelSelectChannelCount`
+- Added `$getChannelSelectChannelID[]`
+- Added `$getChannelSelectChannelIDs[]`
+- Added `$getStringSelectCount`
+- Added `$getStringSelectValue[]`
+- Added `$getStringSelectValues[]`
 
 # 2025
 

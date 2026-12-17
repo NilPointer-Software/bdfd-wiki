@@ -1,5 +1,5 @@
 # $listVar
-Returns a list of all variable names defined for this bot.
+Returns the names of all variables created for this bot in the app.
 
 ## Syntax
 ```
@@ -7,12 +7,15 @@ $listVar[(Separator)]
 ```
 
 ### Parameters
-- `Separator` `(Type: String || Flag: Optional)`: The string used to separate variable names. Defaults to `, `.
+- `Separator` `(Type: String || Flag: Vacantable)`: The text put between variable names. Defaults to `, ` (a comma and a space).
 
 ## Example
+In this example, the bot has three variables: `Money`, `Level` and `XP`.
+
 ```
 $nomention
-$listVar[, ]
+Default: $listVar[]
+Custom: $listVar[/]
 ```
 
 ``` discord yaml
@@ -21,13 +24,18 @@ $listVar[, ]
   color: "#E67E22"
   content: |
     !example
-- username: BDFD Support
-  user_id: 1009018156494368798
+- user_id: 1009018156494368798
+  username: BDFD Support
   color: "#378afa"
   bot: true
   verified: true
   content: |
-    Money, Level, XP
+    Default: Money, Level, XP
+    Custom: Money/Level/XP
+```
+
+```admonish note
+The brackets are required. Write `$listVar[]` for the default separator, because `$listVar` on its own returns an error.
 ```
 
 ```admonish info title="Read more"

@@ -28,7 +28,7 @@ $getAttachments[0]
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: <none>
   attachments:
   - url: https://avatars.githubusercontent.com/u/63750675?s=100
 ```
