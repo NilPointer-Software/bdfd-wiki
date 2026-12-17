@@ -1045,6 +1045,7 @@ details {
 	padding: 0 10px 10px 10px;
 	transition: 0.3s;
 }
+
 /* Code Block Buttons */
 
 pre:hover > .buttons {
@@ -1055,9 +1056,9 @@ pre:hover > .buttons {
 pre > .buttons {
 	position: absolute;
 	z-index: 100;
-	top: -6px;
+	top: -2px;
 	right: -6px;
-	margin: 2px;
+	margin: 3px;
 	padding: 1px;
 	visibility: hidden;
 	opacity: 0;
