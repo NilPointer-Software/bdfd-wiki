@@ -1055,8 +1055,9 @@ pre:hover > .buttons {
 pre > .buttons {
 	position: absolute;
 	z-index: 100;
-	right: -3px;
-	margin: 5px;
+	top: -6px;
+	right: -6px;
+	margin: 2px;
 	padding: 1px;
 	visibility: hidden;
 	opacity: 0;
@@ -1067,8 +1068,8 @@ pre > .buttons {
 pre > .buttons :hover {
 	color: var(--link-color);
 	border-color: var(--link-color);
-	border-radius: 9px;
-	opacity: 0.9;
+	border-radius: 8px;
+	opacity: 1;
 	transition: 0.2s;
 }
 
@@ -1078,18 +1079,18 @@ pre > .buttons button {
 	touch-action: manipulation;
 	outline: none;
 	color: #fff;
-	margin: 1.5px 5px;
-	padding: 5px;
+	margin: 1px 3px;
+	padding: 4px;
 	cursor: inherit;
-	width: 3.2rem;
-	height: 3.2rem;
-	font-size: 1.5rem;
+	width: 2.6rem;
+	height: 2.6rem;
+	font-size: 1.3rem;
 	border-style: solid;
 	border-width: 1px;
-	border-radius: 10px;
+	border-radius: 8px;
 	border-color: #aeaeae;
-	background: rgb(255 255 255 / 10%);
-	opacity: 0.8;
+	background: rgb(255 255 255 / 14%);
+	opacity: 0.9;
 	transition: 0.2s;
 }
 
