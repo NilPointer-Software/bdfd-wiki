@@ -219,10 +219,10 @@ $serverDeafen[$mentioned[1]]
 $username[$mentioned[1]] is now server deafened.
 </code></pre>
 <discord-messages>
-    <discord-message author="Kuba" role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
         !example @Kuba
     </discord-message>
-    <discord-message author="BDFD Support" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" bot>
+    <discord-message author="BDFD Support" bot verified role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         Kuba is now server deafened.
     </discord-message>
 </discord-messages>
@@ -233,10 +233,10 @@ $serverDeafen[$mentioned[1];no]
 $username[$mentioned[1]] is no longer server deafened.
 </code></pre>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example @Kuba
     </discord-message>
-    <discord-message author="BDFD Support" bot role-color="#378afa" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message verified bot author="BDFD Support" role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         Kuba is no longer server deafened.
     </discord-message>
 </discord-messages>
@@ -253,10 +253,10 @@ $username[$mentioned[1]] is no longer server deafened.
 </div>
 <p>When the member isn’t connected to voice, Discord refuses the change and the function returns an error. Here the undeafen command ran after the member had left voice:</p>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
         !example @Kuba
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot role-color="#378afa" verified>
+    <discord-message bot author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" verified>
         ❌ Function <code>$serverDeafen</code> at <code>3:31</code> returned an error: Could not change the member's server deafen. They must be in a voice channel, and the bot needs the Deafen Members permission. Discord said: Target user is not connected to voice.
     </discord-message>
 </discord-messages>

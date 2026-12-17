@@ -226,16 +226,16 @@ Deleted the stickers `$message[1]` and `$message[2]`.
     <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
         !example old_wave old_cat
     </discord-message>
-    <discord-message bot role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support">
+    <discord-message verified author="BDFD Support" bot role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         Deleted the stickers <code>old_wave</code> and <code>old_cat</code>.
     </discord-message>
 </discord-messages>
 <p>When one of the stickers doesn’t exist, the function returns an error and none of the stickers are deleted:</p>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
         !example old_wave missing_sticker
     </discord-message>
-    <discord-message bot verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" role-color="#378afa">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot role-color="#378afa" verified>
         ❌ Function <code>$deleteStickers</code> at <code>2:41</code> returned an error: Sticker 'missing_sticker' not found in the server!
     </discord-message>
 </discord-messages>
