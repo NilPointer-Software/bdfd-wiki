@@ -914,23 +914,23 @@ code.hljs:not(.discord-message code) {
     overflow: hidden;
     margin-top: -35px;
     margin-bottom: -35px;
-	padding-bottom: 2px;
+	padding-bottom: 0;
 }
 
 .line-numbers {
     background: #2d2d2d;
     color: #858585;
-    padding: 1em 0.5em;
+    padding: 0.4em 0.25em;
     text-align: right;
     user-select: none;
 	-webkit-user-select: none;
-    min-width: 3em;
+    min-width: 2em;
 	margin-bottom: -10px;
     border-right: 1px solid #404040;
 }
 
 .line-number {
-    padding: 0 0.5em;
+    padding: 0 0.25em;
     min-height: 1.5em;
     white-space: nowrap;
     display: block;
@@ -941,7 +941,7 @@ code.hljs:not(.discord-message code) {
 
 .code-content {
     flex: 1;
-    padding: 1em;
+    padding: 0.4em 0.75em;
     overflow-x: auto;
     white-space: pre;
     tab-size: 4;
