@@ -11,7 +11,9 @@ $aiDecide[Content;Question]
 ```
 
 ```admonish tip title="AI Quota"
-Each call to `$aiDecide[]` consumes tokens from your daily quota. Use [`$aiQuota`](./aiQuota.md) to check how many tokens you have left.
+Each call to `$aiDecide[]` uses tokens for the content and question, plus a short built-in instruction and the one-word answer. About [4 characters](./ai.md) = [1 token](./aiQuota.md). Use [`$aiQuota`](./aiQuota.md) to check how many tokens you have left.
+
+Premium bots get 30,000 tokens a day, counted over the last 24 hours. After that, or on a bot without premium, AI tokens bought for the bot owner's account are used. When no tokens are left, the function returns an error.
 ```
 
 ### Parameters
@@ -19,7 +21,7 @@ Each call to `$aiDecide[]` consumes tokens from your daily quota. Use [`$aiQuota
 - `Question` `(Type: String || Flag: Required)`: A yes/no question about the content, for example: "Does this message contain profanity?".
 
 ### Returns
-Returns `true` if the AI answers yes, or `false` if it answers no.
+Returns `true` if the AI answers yes, or `false` otherwise (also when the AI's answer is unclear).
 
 ## Example
 ```

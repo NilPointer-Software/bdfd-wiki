@@ -1,5 +1,5 @@
 # $checkContains
-Checks if the 'text' contains at least one of the provided 'phrases'.
+Checks if the text contains at least one of the provided phrases. Returns `true` or `false`.
 
 ## Syntax
 ```
@@ -53,6 +53,38 @@ $checkContains[$message;hi;hello]
   verified: true
   content: |
     true
+- user_id: 390515191819010058
+  username: Kuba
+  color: "#E67E22"
+  content: |
+    !example Hello
+- user_id: 1009018156494368798
+  username: BDFD Support
+  color: "#378afa"
+  bot: true
+  verified: true
+  content: |
+    false
+- user_id: 390515191819010058
+  username: Kuba
+  color: "#E67E22"
+  content: |
+    !example this is fine
+- user_id: 1009018156494368798
+  username: BDFD Support
+  color: "#378afa"
+  bot: true
+  verified: true
+  content: |
+    true
+```
+
+```admonish note
+The check is case-sensitive, so `Hello` doesn't contain `hello`. It also looks for the phrase anywhere in the text, not as a whole word: `this is fine` contains `hi`, because "t**hi**s" has it inside.
+```
+
+```admonish warning
+An empty phrase always matches. A stray `;` at the end, like `$checkContains[$message;hi;]`, makes the function always return `true`.
 ```
 
 ```admonish question title="What is this?"
