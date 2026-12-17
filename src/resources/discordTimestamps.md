@@ -21,6 +21,10 @@ Here's a list of all supported time format styles.
 The default style is `f`, if no style provided.
 ```
 
+```admonish tip
+You can use a generator such as the [LK Forge Discord Timestamp Generator](https://lkforge.com/tools/worldclock/discord-timestamp/) to build timestamps in every style with a live preview.
+```
+
 ## Usability
 Functions which return UNIX timestamp:
 - [`$getEmbedData[]`](../getEmbedData.md)
