@@ -1,0 +1,371 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js bdfd">
+
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>$canvasImage - Bot Designer For Discord - Wiki</title>
+
+
+
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta name="description" content="The official documentation of BDFD. It covers guides, examples related to BDScript, BDJS and as well features too.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#633fb3">
+    <meta name="og:image" content="https://app.botdesignerdiscord.com/icons/Icon-512.png">
+    <meta name="format-detection" content="telephone=no"/>
+
+    <!-- Apply user settings early to prevent layout shift -->
+    <script>
+        (function() {
+            try {
+                var data = JSON.parse(localStorage.getItem("json"));
+                if (data) {
+                    var style = document.documentElement.style;
+                    if (data["text-font"]) style.fontFamily = data["text-font"];
+                    if (data["text-size"]) style.fontSize = data["text-size"];
+                    if (data["text-hg"]) style.textShadow = data["text-hg"];
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" type="image/png" href="../favicon.png">
+
+    <link rel="stylesheet" href="../theme/css/variables.css">
+    <link rel="stylesheet" href="../theme/css/general.css">
+    <link rel="stylesheet" href="../theme/css/chrome.css">
+    <link rel="stylesheet" href="../theme/css/print.css" media="print">
+
+    <!-- Discord Components -->
+    <script type="module"
+            src="../assets/vendor/discord-components/skyra-discord-components-core.js"></script>
+
+    <!-- Fonts - preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Source+Code+Pro:wght@500&family=Montserrat&display=swap">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" href="../highlight.css">
+    <link rel="stylesheet" href="../tomorrow-night.css">
+    <link rel="stylesheet" href="../ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".././src/theme/mdbook-admonish.css">
+
+    <!-- Basic analytics setup -->
+    <script defer src="https://analytics.nilpointer.software/script.js" data-website-id="2a3354b3-c97b-4538-a9a3-cee0f91af3f3"></script>
+</head>
+
+<body>
+<!-- Provide site root to javascript -->
+<script>
+    var path_to_root = "../";
+    var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "bdfd" : "bdfd";
+</script>
+<!-- Start loading toc.js asap -->
+<script src="../toc.js"></script>
+
+<!-- Work around some values being stored in localStorage wrapped in quotes -->
+<script>
+    try {
+        var theme = localStorage.getItem('mdbook-theme');
+        var sidebar = localStorage.getItem('mdbook-sidebar');
+
+        if (theme.startsWith('"') && theme.endsWith('"')) {
+            localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+        }
+
+        if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+            localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+        }
+    } catch (e) {
+    }
+</script>
+
+<!-- Set the theme before any content is loaded, prevents flash -->
+<script>
+    var theme;
+    try {
+        theme = localStorage.getItem('mdbook-theme');
+    } catch (e) {
+    }
+    if (theme === null || theme === undefined) {
+        theme = default_theme;
+    }
+    const html = document.documentElement;
+    html.classList.remove('bdfd')
+    html.classList.add(theme);
+    html.classList.add("js");
+</script>
+
+<input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+<!-- Hide / unhide sidebar before it is displayed -->
+<script>
+    var sidebar = null;
+    var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+    if (document.body.clientWidth >= 1080) {
+        try {
+            sidebar = localStorage.getItem('mdbook-sidebar');
+        } catch (e) {
+        }
+        sidebar = sidebar || 'visible';
+    } else {
+        sidebar = 'hidden';
+    }
+    sidebar_toggle.checked = sidebar === 'visible';
+    html.classList.remove('sidebar-visible');
+    html.classList.add("sidebar-" + sidebar);
+</script>
+
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+    <!-- populated by js -->
+    <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+    <noscript>
+        <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+    </noscript>
+    <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+        <div class="sidebar-resize-indicator"></div>
+    </div>
+</nav>
+
+<div id="menu-bar" class="menu-bar">
+    <div id="menu-bar-sticky-container">
+        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor"
+               title="Toggle Table of Contents" aria-label="Toggle Table of Contents"
+               aria-controls="sidebar">
+            <i class="fa fa-bars"></i>
+        </label>
+
+        <a href="../index.html" class="navbar-brand">
+            <img class="navbar-brand-icon" src="../assets/logo192.png" alt="BDFD Wiki Logo">
+            <span class="navbar-brand-text">BDFD Wiki</span>
+        </a>
+
+        <div class="menu-buttons">
+            <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)"
+                    aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S"
+                    aria-controls="searchbar">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+
+        <h1 class="menu-title">Bot Designer For Discord</h1>
+    </div>
+</div>
+
+<div class="navbar-spacer"></div>
+
+<div id="page-wrapper" class="page-wrapper">
+    <div class="page">
+
+            <div id="search-wrapper" class="hidden">
+                <form id="searchbar-outer" class="searchbar-outer">
+                    <input type="search" name="search" id="searchbar" name="searchbar" placeholder="Search documentation..."
+                           aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    <div class="search-hint">Press <kbd>ESC</kbd> or click outside to close</div>
+                </form>
+                <div id="searchresults-outer" class="searchresults-outer hidden">
+                    <div id="searchresults-header" class="searchresults-header"></div>
+                    <ul id="searchresults">
+                    </ul>
+                </div>
+            </div>
+
+        <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+        <script>
+            document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+            document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+            Array.from(document.querySelectorAll('#sidebar a')).forEach(function (link) {
+                link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+            });
+        </script>
+
+        <div id="content" class="content">
+            <main>
+                <nav class="breadcrumb">
+                    <script src="../theme/breadcrumbs.js"></script>
+                </nav>
+
+                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/bdscript/canvasImage.md" class="editPage">
+                    <i class='fa fa-edit' id="editPageIcon"></i>
+                </a>
+
+                <h1 id="canvasimage"><a class="header" href="#canvasimage">$canvasImage</a></h1>
+<p>Draws an image from a link on a canvas made with <a href="./canvasCreate.html"><code>$canvasCreate[]</code></a>.</p>
+<div id="admonition-bdscript-2" class="admonition admonish-danger" role="note" aria-labelledby="admonition-bdscript-2-title">
+<div class="admonition-title">
+<div id="admonition-bdscript-2-title">
+<p>BDScript 2</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-bdscript-2"></a>
+</div>
+<div>
+<p>Can only be used in <strong><a href="../guides/general/bds2/aboutBDScript2.html">BDScript 2</a></strong>.</p>
+</div>
+</div>
+<h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
+<pre><code>$canvasImage[Canvas ID;Url;X;Y;Width;Height;(Corner radius;Fit;Opacity)]
+</code></pre>
+<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<ul>
+<li><code>Canvas ID</code> <code>(Type: String || Flag: Required)</code>: The ID of the canvas to draw on.</li>
+<li><code>Url</code> <code>(Type: URL || Flag: Required)</code>: Link to the image, starting with <code>http://</code> or <code>https://</code>. It must point to the image file itself (PNG, JPEG, WebP or GIF), not to a web page that shows it.</li>
+<li><code>X</code> <code>(Type: Float || Flag: Required)</code>: Pixels from the left edge of the canvas to the left side of the image.</li>
+<li><code>Y</code> <code>(Type: Float || Flag: Required)</code>: Pixels from the top edge of the canvas to the top of the image.</li>
+<li><code>Width</code> <code>(Type: Float || Flag: Required)</code>: Width of the box the image is drawn in, in pixels.</li>
+<li><code>Height</code> <code>(Type: Float || Flag: Required)</code>: Height of the box the image is drawn in, in pixels.</li>
+<li><code>Corner radius</code> <code>(Type: Float || Flag: Vacantable)</code>: How round the corners of the image are, in pixels. Defaults to <code>0</code> (square corners).</li>
+<li><code>Fit</code> <code>(Type: Enum || Flag: Vacantable)</code>: What happens when the image has a different shape than the box. Defaults to <code>cover</code>.
+<ul>
+<li><code>cover</code>: fills the whole box and cuts off the parts of the image that stick out, keeping its middle.</li>
+<li><code>contain</code>: shows the whole image as big as it fits, in the middle of the box. The rest of the box stays empty.</li>
+<li><code>stretch</code>: squeezes or stretches the image to the exact size of the box.</li>
+</ul>
+</li>
+<li><code>Opacity</code> <code>(Type: Float || Flag: Vacantable)</code>: From <code>0</code> (invisible) to <code>100</code> (solid). Defaults to <code>100</code>.</li>
+</ul>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<p>The same square image in three wide boxes: with <code>cover</code>, with <code>contain</code>, and with <code>stretch</code>, rounded corners and half opacity:</p>
+<pre><code>$nomention
+$canvasCreate[fits;660;160;#2B2D31]
+$canvasImage[fits;https://cdn.discordapp.com/embed/avatars/0.png;20;20;200;120]
+$canvasImage[fits;https://cdn.discordapp.com/embed/avatars/0.png;230;20;200;120;;contain]
+$canvasImage[fits;https://cdn.discordapp.com/embed/avatars/0.png;440;20;200;120;16;stretch;50]
+$canvasAttach[fits]
+</code></pre>
+<discord-messages>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message author="BDFD Support" role-color="#378afa" bot verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+        <none>
+        <discord-attachment url="../assets/canvas/canvasImage.jpg" slot="attachments">
+        </discord-attachment>
+    </discord-message>
+</discord-messages>
+<div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this"></a>
+</div>
+<div>
+<p>How <a href="./canvasCreate.html"><code>$canvasCreate[]</code></a> and <a href="./canvasAttach.html"><code>$canvasAttach[]</code></a> work?</p>
+</div>
+</div>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-tip"></a>
+</div>
+<div>
+<ul>
+<li>To draw a user’s avatar or a custom emoji, use <a href="./canvasAvatar.html"><code>$canvasAvatar[]</code></a> or <a href="./canvasEmoji.html"><code>$canvasEmoji[]</code></a> instead of a link.</li>
+<li>With <code>contain</code>, the rounded corners are on the image itself, not on the box around it.</li>
+</ul>
+</div>
+</div>
+<h2 id="supported-images"><a class="header" href="#supported-images">Supported Images</a></h2>
+<div id="admonition-image-limits" class="admonition admonish-warning" role="note" aria-labelledby="admonition-image-limits-title">
+<div class="admonition-title">
+<div id="admonition-image-limits-title">
+<p>Image limits</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-image-limits"></a>
+</div>
+<div>
+<ul>
+<li>PNG, JPEG, WebP and GIF images work. Only the first frame of an animated GIF is drawn.</li>
+<li>An image can be up to <strong>2048</strong> pixels wide and high, and up to <strong>2,500,000</strong> pixels in total.</li>
+<li>The images of one canvas can be up to <strong>4 MB</strong> together.</li>
+<li>Lossless WebP images can only be about <strong>130 KB</strong>. Use PNG or JPEG for bigger ones.</li>
+<li>A canvas can have up to <strong>6</strong> images, avatars and emojis in total, also when they use the same link.</li>
+<li>Several large images on one canvas can be refused as too big in total. Use smaller images if that happens.</li>
+</ul>
+</div>
+</div>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-info"></a>
+</div>
+<div>
+<p>The image is downloaded when <a href="./canvasAttach.html"><code>$canvasAttach[]</code></a> runs, so a broken link or an unsupported image gives an error there, for example <code>Image 1: the image could not be downloaded</code>. The number counts the images, avatars and emojis of the canvas in the order they were added.</p>
+</div>
+</div>
+
+            </main>
+
+            <nav class="nav-wrapper" aria-label="Page navigation">
+                <!-- Mobile navigation buttons -->
+                    <a rel="prev" href="../bdscript/canvasGradient.html" class="mobile-nav-chapters previous"
+                       title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next" href="../bdscript/canvasLine.html" class="mobile-nav-chapters next"
+                       title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+
+                <div style="clear: both"></div>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="nav-wide-wrapper" aria-label="Page navigation">
+        <a href="../bdscript/canvasGradient.html" class="nav-chapters previous" title="Previous chapter"
+           aria-label="Previous chapter" aria-keyshortcuts="Left">
+            <a href="../bdscript/canvasGradient.html" class="nav-chapters previous" title="Previous page"
+               aria-label="Previous page" aria-keyshortcuts="Left">
+                <i class="fa fa-angle-left"></i>
+            </a>
+
+            <a href="../bdscript/canvasLine.html" class="nav-chapters next" title="Next chapter"
+               aria-label="Next chapter" aria-keyshortcuts="Right">
+                <a href="../bdscript/canvasLine.html" class="nav-chapters next" title="Next page"
+                   aria-label="Next page" aria-keyshortcuts="Right">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+            </a>
+    </a>
+    </nav>
+
+</div>
+
+
+
+    <script>
+        window.playground_copyable = true;
+    </script>
+
+    <script src="../elasticlunr.min.js" charset="utf-8"></script>
+    <script src="../mark.min.js" charset="utf-8"></script>
+    <script src="../theme/searcher.js" charset="utf-8"></script>
+
+<script src="../clipboard.min.js" charset="utf-8"></script>
+<script src="../highlight.js" charset="utf-8"></script>
+<script src="../book.js" charset="utf-8"></script>
+<script src="../theme/playground.js"></script>
+
+<!-- Custom JS scripts -->
+
+
+<script src="../theme/settings/code-hg.js" defer></script>
+
+<!-- Override some theme attributes with the custom settings -->
+<script src="../theme/settings/apply-settings.js"></script>
+</body>
+
+</html>

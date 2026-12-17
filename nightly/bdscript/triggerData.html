@@ -1,0 +1,352 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js bdfd">
+
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>$triggerData - Bot Designer For Discord - Wiki</title>
+
+
+
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta name="description" content="The official documentation of BDFD. It covers guides, examples related to BDScript, BDJS and as well features too.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#633fb3">
+    <meta name="og:image" content="https://app.botdesignerdiscord.com/icons/Icon-512.png">
+    <meta name="format-detection" content="telephone=no"/>
+
+    <!-- Apply user settings early to prevent layout shift -->
+    <script>
+        (function() {
+            try {
+                var data = JSON.parse(localStorage.getItem("json"));
+                if (data) {
+                    var style = document.documentElement.style;
+                    if (data["text-font"]) style.fontFamily = data["text-font"];
+                    if (data["text-size"]) style.fontSize = data["text-size"];
+                    if (data["text-hg"]) style.textShadow = data["text-hg"];
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" type="image/png" href="../favicon.png">
+
+    <link rel="stylesheet" href="../theme/css/variables.css">
+    <link rel="stylesheet" href="../theme/css/general.css">
+    <link rel="stylesheet" href="../theme/css/chrome.css">
+    <link rel="stylesheet" href="../theme/css/print.css" media="print">
+
+    <!-- Discord Components -->
+    <script type="module"
+            src="../assets/vendor/discord-components/skyra-discord-components-core.js"></script>
+
+    <!-- Fonts - preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Source+Code+Pro:wght@500&family=Montserrat&display=swap">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" href="../highlight.css">
+    <link rel="stylesheet" href="../tomorrow-night.css">
+    <link rel="stylesheet" href="../ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".././src/theme/mdbook-admonish.css">
+
+    <!-- Basic analytics setup -->
+    <script defer src="https://analytics.nilpointer.software/script.js" data-website-id="2a3354b3-c97b-4538-a9a3-cee0f91af3f3"></script>
+</head>
+
+<body>
+<!-- Provide site root to javascript -->
+<script>
+    var path_to_root = "../";
+    var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "bdfd" : "bdfd";
+</script>
+<!-- Start loading toc.js asap -->
+<script src="../toc.js"></script>
+
+<!-- Work around some values being stored in localStorage wrapped in quotes -->
+<script>
+    try {
+        var theme = localStorage.getItem('mdbook-theme');
+        var sidebar = localStorage.getItem('mdbook-sidebar');
+
+        if (theme.startsWith('"') && theme.endsWith('"')) {
+            localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+        }
+
+        if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+            localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+        }
+    } catch (e) {
+    }
+</script>
+
+<!-- Set the theme before any content is loaded, prevents flash -->
+<script>
+    var theme;
+    try {
+        theme = localStorage.getItem('mdbook-theme');
+    } catch (e) {
+    }
+    if (theme === null || theme === undefined) {
+        theme = default_theme;
+    }
+    const html = document.documentElement;
+    html.classList.remove('bdfd')
+    html.classList.add(theme);
+    html.classList.add("js");
+</script>
+
+<input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+<!-- Hide / unhide sidebar before it is displayed -->
+<script>
+    var sidebar = null;
+    var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+    if (document.body.clientWidth >= 1080) {
+        try {
+            sidebar = localStorage.getItem('mdbook-sidebar');
+        } catch (e) {
+        }
+        sidebar = sidebar || 'visible';
+    } else {
+        sidebar = 'hidden';
+    }
+    sidebar_toggle.checked = sidebar === 'visible';
+    html.classList.remove('sidebar-visible');
+    html.classList.add("sidebar-" + sidebar);
+</script>
+
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+    <!-- populated by js -->
+    <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+    <noscript>
+        <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+    </noscript>
+    <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+        <div class="sidebar-resize-indicator"></div>
+    </div>
+</nav>
+
+<div id="menu-bar" class="menu-bar">
+    <div id="menu-bar-sticky-container">
+        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor"
+               title="Toggle Table of Contents" aria-label="Toggle Table of Contents"
+               aria-controls="sidebar">
+            <i class="fa fa-bars"></i>
+        </label>
+
+        <a href="../index.html" class="navbar-brand">
+            <img class="navbar-brand-icon" src="../assets/logo192.png" alt="BDFD Wiki Logo">
+            <span class="navbar-brand-text">BDFD Wiki</span>
+        </a>
+
+        <div class="menu-buttons">
+            <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)"
+                    aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S"
+                    aria-controls="searchbar">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+
+        <h1 class="menu-title">Bot Designer For Discord</h1>
+    </div>
+</div>
+
+<div class="navbar-spacer"></div>
+
+<div id="page-wrapper" class="page-wrapper">
+    <div class="page">
+
+            <div id="search-wrapper" class="hidden">
+                <form id="searchbar-outer" class="searchbar-outer">
+                    <input type="search" name="search" id="searchbar" name="searchbar" placeholder="Search documentation..."
+                           aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    <div class="search-hint">Press <kbd>ESC</kbd> or click outside to close</div>
+                </form>
+                <div id="searchresults-outer" class="searchresults-outer hidden">
+                    <div id="searchresults-header" class="searchresults-header"></div>
+                    <ul id="searchresults">
+                    </ul>
+                </div>
+            </div>
+
+        <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+        <script>
+            document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+            document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+            Array.from(document.querySelectorAll('#sidebar a')).forEach(function (link) {
+                link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+            });
+        </script>
+
+        <div id="content" class="content">
+            <main>
+                <nav class="breadcrumb">
+                    <script src="../theme/breadcrumbs.js"></script>
+                </nav>
+
+                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/bdscript/triggerData.md" class="editPage">
+                    <i class='fa fa-edit' id="editPageIcon"></i>
+                </a>
+
+                <h1 id="triggerdata"><a class="header" href="#triggerdata">$triggerData</a></h1>
+<p>Returns a detail of the event that triggered a <a href="../callbacks/introduction.html">callback</a>, such as the channel, the message, the emoji or the old channel. Returns nothing if the event doesn’t have that detail, or if the command wasn’t triggered by a callback.</p>
+<h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
+<pre><code>$triggerData[Property]
+</code></pre>
+<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<ul>
+<li><code>Property</code> <code>(Type: Enum || Flag: Required)</code>: The detail to get. Every callback fills <code>event</code> (the callback’s name without <code>$</code>, for example <code>onMessageUpdate</code>) and <code>serverID</code>. The other properties depend on the callback, see <a href="#properties">Properties</a> below.</li>
+</ul>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<p>A command with the <code>$onMessageUpdate</code> trigger, which runs when someone edits a message:</p>
+<pre><code>$nomention
+$username[$triggerData[userID]] edited a message in &lt;#$triggerData[channelID]&gt;.
+New text: $triggerData[content]
+Edited: &lt;t:$triggerData[timestamp]:R&gt;
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        Hello everyone! <i>(edited)</i>
+    </discord-message>
+    <discord-message role-color="#378afa" author="BDFD Support" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified>
+        Kuba edited a message in <discord-mention type="channel">general</discord-mention>.<br />New text: Hello everyone!<br />Edited: <div class="discord-time-mark">a few seconds ago</div>
+    </discord-message>
+</discord-messages>
+<h2 id="properties"><a class="header" href="#properties">Properties</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Callback</th><th>Properties</th></tr></thead><tbody>
+<tr><td><code>$onMessageUpdate</code></td><td><code>channelID</code>, <code>messageID</code>, <code>userID</code>, <code>content</code> (the new text), <code>timestamp</code> (when it was edited)</td></tr>
+<tr><td><code>$onBulkDelete</code></td><td><code>channelID</code>, <code>messageIDs</code>, <code>count</code></td></tr>
+<tr><td><code>$onPinsUpdate</code></td><td><code>channelID</code>, <code>timestamp</code> (when the latest pinned message was pinned)</td></tr>
+<tr><td><code>$onPollVote</code>, <code>$onPollVoteRemove</code></td><td><code>channelID</code>, <code>messageID</code>, <code>userID</code>, <code>answerID</code></td></tr>
+<tr><td><code>$onReactionAdd</code>, <code>$onReactionRemove</code></td><td><code>channelID</code>, <code>messageID</code>, <code>userID</code>, <code>emoji</code>, <code>emojiID</code> (empty for default emojis), <code>emojiName</code>, <code>isSuperReaction</code>, <code>messageAuthorID</code></td></tr>
+<tr><td><code>$onMemberUpdate</code></td><td><code>userID</code>, <code>nickname</code>, <code>roles</code>, <code>timeoutUntil</code>, <code>boostingSince</code>, <code>pending</code>, <code>rolesKnown</code>. When <code>rolesKnown</code> is <code>true</code>, also <code>addedRoles</code>, <code>removedRoles</code>, <code>oldNickname</code> and <code>changed</code> (<code>roles</code>, <code>nickname</code>, <code>timeout</code>)</td></tr>
+<tr><td><code>$onBoost</code></td><td><code>userID</code>, <code>nickname</code>, <code>roles</code>, <code>timeoutUntil</code>, <code>boostingSince</code>, <code>pending</code></td></tr>
+<tr><td><code>$onVoiceJoin</code>, <code>$onVoiceLeave</code>, <code>$onVoiceMove</code>, <code>$onVoiceUpdate</code></td><td><code>channelID</code> (the channel left, for <code>$onVoiceLeave</code>), <code>oldChannelID</code>, <code>userID</code>, <code>muted</code>, <code>deafened</code>, <code>selfMuted</code>, <code>selfDeafened</code>, <code>streaming</code>, <code>camera</code>, <code>suppressed</code>. <code>$onVoiceUpdate</code> also fills <code>changed</code> with the names of the ones that changed</td></tr>
+<tr><td><code>$onChannelCreate</code>, <code>$onChannelUpdate</code>, <code>$onChannelDelete</code></td><td><code>channelID</code>, <code>name</code>, <code>topic</code>, <code>channelType</code>, <code>parentID</code>, <code>position</code>, <code>nsfw</code>, <code>slowmode</code></td></tr>
+<tr><td><code>$onThreadCreate</code>, <code>$onThreadUpdate</code></td><td><code>channelID</code>, <code>name</code>, <code>channelType</code>, <code>parentID</code>, <code>ownerID</code>, <code>appliedTags</code>, <code>isForumPost</code>, <code>archived</code>, <code>locked</code>. A new forum post also fills <code>messageID</code></td></tr>
+<tr><td><code>$onThreadDelete</code></td><td><code>channelID</code>, <code>parentID</code>, <code>channelType</code></td></tr>
+<tr><td><code>$onRoleCreate</code>, <code>$onRoleUpdate</code>, <code>$onRoleDelete</code></td><td><code>roleID</code>, <code>name</code>, <code>color</code>, <code>hoisted</code>, <code>mentionable</code>, <code>permissions</code>, <code>position</code>. <code>$onRoleUpdate</code> also fills <code>oldName</code> and <code>changed</code> (<code>name</code>, <code>color</code>, <code>hoisted</code>, <code>mentionable</code>, <code>permissions</code>, <code>position</code>)</td></tr>
+<tr><td><code>$onServerUpdate</code></td><td><code>name</code>, <code>description</code>, <code>ownerID</code>, <code>systemChannelID</code>, <code>boostCount</code>, <code>boostLevel</code>, <code>oldName</code>, <code>oldDescription</code>, <code>changed</code> (<code>name</code>, <code>description</code>, <code>boostCount</code>)</td></tr>
+<tr><td><code>$onBotJoin</code></td><td><code>name</code>, <code>description</code>, <code>ownerID</code>, <code>systemChannelID</code>, <code>boostCount</code>, <code>boostLevel</code>, <code>memberCount</code></td></tr>
+<tr><td><code>$onBotLeave</code></td><td><code>name</code></td></tr>
+<tr><td><code>$onInviteCreate</code></td><td><code>channelID</code>, <code>code</code>, <code>maxUses</code>, <code>maxAge</code>, <code>temporary</code>, <code>expiresAt</code>, <code>userID</code></td></tr>
+<tr><td><code>$onInviteDelete</code></td><td><code>channelID</code>, <code>code</code></td></tr>
+<tr><td><code>$onAuditLog</code></td><td><code>entryID</code>, <code>userID</code> (who did it), <code>targetID</code>, <code>action</code>, <code>actionType</code>, <code>reason</code>, <code>channelID</code>, <code>messageID</code>, <code>count</code>, <code>changedKeys</code>, <code>oldValue</code> and <code>newValue</code> (of the first changed key), <code>addedRoles</code>, <code>removedRoles</code></td></tr>
+<tr><td><code>$onAutoModAction</code></td><td><code>channelID</code>, <code>messageID</code>, <code>userID</code>, <code>ruleID</code>, <code>action</code>, <code>content</code>, <code>keyword</code>, <code>matchedContent</code></td></tr>
+<tr><td><code>$onEventCreate</code>, <code>$onEventUpdate</code>, <code>$onEventDelete</code></td><td><code>eventID</code>, <code>channelID</code>, <code>userID</code> (the creator), <code>name</code>, <code>description</code>, <code>status</code>, <code>startTime</code>, <code>endTime</code>, <code>location</code></td></tr>
+<tr><td><a href="../callbacks/onJoined.html"><code>$onJoined</code></a>, <a href="../callbacks/onLeave.html"><code>$onLeave</code></a>, <a href="../callbacks/onBanAdd.html"><code>$onBanAdd</code></a>, <a href="../callbacks/onBanRemove.html"><code>$onBanRemove</code></a></td><td><code>userID</code></td></tr>
+<tr><td><a href="../callbacks/onMessageDelete.html"><code>$onMessageDelete</code></a></td><td><code>userID</code>, <code>channelID</code>, <code>messageID</code></td></tr>
+<tr><td><a href="../callbacks/onInteraction.html"><code>$onInteraction</code></a>, <a href="../callbacks/onInteractionComplex.html"><code>$onInteraction[]</code></a>, <code>$onInteractionPrefix[]</code>, <code>$onAutoComplete[]</code></td><td><code>channelID</code>, <code>messageID</code> (the message with the component; empty for <code>$onAutoComplete[]</code> and for modals opened from slash commands), <code>userID</code> (who used it)</td></tr>
+<tr><td><a href="../premium/awaitedReactions.html">Awaited reactions</a></td><td>Same as <code>$onReactionAdd</code>. <code>event</code> is <code>reaction</code></td></tr>
+</tbody></table>
+</div><div id="admonition-values" class="admonition admonish-info" role="note" aria-labelledby="admonition-values-title">
+<div class="admonition-title">
+<div id="admonition-values-title">
+<p>Values</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-values"></a>
+</div>
+<div>
+<ul>
+<li>Times (<code>timestamp</code>, <code>timeoutUntil</code>, <code>boostingSince</code>, <code>expiresAt</code>, <code>startTime</code>, <code>endTime</code>) are <a href="https://www.unixtimestamp.com/">unix timestamps</a> in seconds.</li>
+<li>Yes/no details return <code>true</code> or <code>false</code>.</li>
+<li>Lists (<code>roles</code>, <code>addedRoles</code>, <code>removedRoles</code>, <code>messageIDs</code>, <code>appliedTags</code>, <code>changed</code>, <code>changedKeys</code>) are separated by <code>, </code>.</li>
+<li><code>color</code> is a hex color without <code>#</code>, for example <code>E67E22</code>.</li>
+</ul>
+</div>
+</div>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note"></a>
+</div>
+<div>
+<p>Text written by other people, such as <code>content</code> or <code>name</code>, is returned as plain text: functions written in it don’t run, and mentions in it don’t ping or show as mentions.</p>
+</div>
+</div>
+<div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this"></a>
+</div>
+<div>
+<p>How <a href="./username.html"><code>$username[]</code></a> works?</p>
+</div>
+</div>
+
+            </main>
+
+            <nav class="nav-wrapper" aria-label="Page navigation">
+                <!-- Mobile navigation buttons -->
+                    <a rel="prev" href="../bdscript/suppressEmbedsComplex.html" class="mobile-nav-chapters previous"
+                       title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next" href="../bdscript/tts.html" class="mobile-nav-chapters next"
+                       title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+
+                <div style="clear: both"></div>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="nav-wide-wrapper" aria-label="Page navigation">
+        <a href="../bdscript/suppressEmbedsComplex.html" class="nav-chapters previous" title="Previous chapter"
+           aria-label="Previous chapter" aria-keyshortcuts="Left">
+            <a href="../bdscript/suppressEmbedsComplex.html" class="nav-chapters previous" title="Previous page"
+               aria-label="Previous page" aria-keyshortcuts="Left">
+                <i class="fa fa-angle-left"></i>
+            </a>
+
+            <a href="../bdscript/tts.html" class="nav-chapters next" title="Next chapter"
+               aria-label="Next chapter" aria-keyshortcuts="Right">
+                <a href="../bdscript/tts.html" class="nav-chapters next" title="Next page"
+                   aria-label="Next page" aria-keyshortcuts="Right">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+            </a>
+    </a>
+    </nav>
+
+</div>
+
+
+
+    <script>
+        window.playground_copyable = true;
+    </script>
+
+    <script src="../elasticlunr.min.js" charset="utf-8"></script>
+    <script src="../mark.min.js" charset="utf-8"></script>
+    <script src="../theme/searcher.js" charset="utf-8"></script>
+
+<script src="../clipboard.min.js" charset="utf-8"></script>
+<script src="../highlight.js" charset="utf-8"></script>
+<script src="../book.js" charset="utf-8"></script>
+<script src="../theme/playground.js"></script>
+
+<!-- Custom JS scripts -->
+
+
+<script src="../theme/settings/code-hg.js" defer></script>
+
+<!-- Override some theme attributes with the custom settings -->
+<script src="../theme/settings/apply-settings.js"></script>
+</body>
+
+</html>

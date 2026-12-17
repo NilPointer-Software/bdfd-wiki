@@ -199,7 +199,7 @@
                 <h1 id="webhooksend"><a class="header" href="#webhooksend">$webhookSend</a></h1>
 <p>Sends message as the webhook.</p>
 <h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
-<pre><code>$webhookSend[Webhook URL;(Content;Title;Title URL;Description;Color hex;Author;Author icon URL;Footer;Footer icon URL;Thumbnail URL;Image URL;Add timestamp?)]
+<pre><code>$webhookSend[Webhook URL;(Content;Title;Title URL;Description;Color hex;Author;Author icon URL;Footer;Footer icon URL;Thumbnail URL;Image URL;Add timestamp?;Thread ID;Post title;Return ID)]
 </code></pre>
 <h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
 <ul>
@@ -242,6 +242,15 @@
 <li>
 <p><code>Add timestamp?</code> <code>(Type: Bool || Flag: Vacantable)</code>: Adds a timestamp to the footer.</p>
 </li>
+<li>
+<p><code>Thread ID</code> <code>(Type: Snowflake || Flag: Vacantable)</code>: Sends the message into this thread or forum post of the webhook’s channel.</p>
+</li>
+<li>
+<p><code>Post title</code> <code>(Type: String || Flag: Vacantable)</code>: When the webhook belongs to a forum or media channel, creates a new post with this title, up to 100 characters. Use either <code>Thread ID</code> or <code>Post title</code>, not both.</p>
+</li>
+<li>
+<p><code>Return ID</code> <code>(Type: Bool || Flag: Vacantable)</code>: If set to <code>yes</code>, sends the message right away and returns its ID, instead of sending it at the end of the command.</p>
+</li>
 </ul>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <pre><code>$nomention
@@ -249,12 +258,12 @@ $var[webhook;$webhookCreate[$channelID;Test webhook]]
 $webhookSend[$var[webhook];I'm the best webhook;Title;;It's a description!;#673ab7;;;;;;false]
 </code></pre>
 <discord-messages>
-    <discord-message role-color="#E67E22" author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png">
+    <discord-message author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" role-color="#E67E22">
         !example
     </discord-message>
-    <discord-message role-color="#fff" author="Test webhook" verified bot>
+    <discord-message verified role-color="#fff" bot author="Test webhook">
         I'm the best webhook
-        <discord-embed color="#673ab7" embed-title="Title" slot="embeds">
+        <discord-embed slot="embeds" embed-title="Title" color="#673ab7">
             <discord-embed-description slot="description">
                 It's a description!
             </discord-embed-description>
@@ -291,7 +300,7 @@ $webhookSend[$var[webhook];I'm the best webhook;Title;;It's a description!;#673a
 
             <nav class="nav-wrapper" aria-label="Page navigation">
                 <!-- Mobile navigation buttons -->
-                    <a rel="prev" href="../bdscript/webhookFooter.html" class="mobile-nav-chapters previous"
+                    <a rel="prev" href="../bdscript/webhookModify.html" class="mobile-nav-chapters previous"
                        title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
@@ -307,9 +316,9 @@ $webhookSend[$var[webhook];I'm the best webhook;Title;;It's a description!;#673a
     </div>
 
     <nav class="nav-wide-wrapper" aria-label="Page navigation">
-        <a href="../bdscript/webhookFooter.html" class="nav-chapters previous" title="Previous chapter"
+        <a href="../bdscript/webhookModify.html" class="nav-chapters previous" title="Previous chapter"
            aria-label="Previous chapter" aria-keyshortcuts="Left">
-            <a href="../bdscript/webhookFooter.html" class="nav-chapters previous" title="Previous page"
+            <a href="../bdscript/webhookModify.html" class="nav-chapters previous" title="Previous page"
                aria-label="Previous page" aria-keyshortcuts="Left">
                 <i class="fa fa-angle-left"></i>
             </a>
