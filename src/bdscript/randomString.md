@@ -1,5 +1,5 @@
 # $randomString
-Generates a random combination of letters/numbers.
+Generates a random combination of letters, numbers, `+` and `/`.
 
 ## Syntax
 ```
