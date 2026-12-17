@@ -4,7 +4,7 @@
 <head>
     <!-- Book generated using mdBook -->
     <meta charset="UTF-8">
-    <title>Entity Transfer Policy - Bot Designer For Discord - Wiki</title>
+    <title>$endsWith - Bot Designer For Discord - Wiki</title>
 
 
 
@@ -30,32 +30,32 @@
         })();
     </script>
 
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" type="image/png" href="../favicon.png">
 
-    <link rel="stylesheet" href="theme/css/variables.css">
-    <link rel="stylesheet" href="theme/css/general.css">
-    <link rel="stylesheet" href="theme/css/chrome.css">
-    <link rel="stylesheet" href="theme/css/print.css" media="print">
+    <link rel="stylesheet" href="../theme/css/variables.css">
+    <link rel="stylesheet" href="../theme/css/general.css">
+    <link rel="stylesheet" href="../theme/css/chrome.css">
+    <link rel="stylesheet" href="../theme/css/print.css" media="print">
 
     <!-- Discord Components -->
     <script type="module"
-            src="assets/vendor/discord-components/skyra-discord-components-core.js"></script>
+            src="../assets/vendor/discord-components/skyra-discord-components-core.js"></script>
 
     <!-- Fonts - preconnect for faster loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Source+Code+Pro:wght@500&family=Montserrat&display=swap">
 
     <!-- Highlight.js Stylesheets -->
-    <link rel="stylesheet" href="highlight.css">
-    <link rel="stylesheet" href="tomorrow-night.css">
-    <link rel="stylesheet" href="ayu-highlight.css">
+    <link rel="stylesheet" href="../highlight.css">
+    <link rel="stylesheet" href="../tomorrow-night.css">
+    <link rel="stylesheet" href="../ayu-highlight.css">
 
     <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="./src/theme/mdbook-admonish.css">
+        <link rel="stylesheet" href=".././src/theme/mdbook-admonish.css">
 
     <!-- Basic analytics setup -->
     <script defer src="https://analytics.nilpointer.software/script.js" data-website-id="2a3354b3-c97b-4538-a9a3-cee0f91af3f3"></script>
@@ -64,11 +64,11 @@
 <body>
 <!-- Provide site root to javascript -->
 <script>
-    var path_to_root = "";
+    var path_to_root = "../";
     var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "bdfd" : "bdfd";
 </script>
 <!-- Start loading toc.js asap -->
-<script src="toc.js"></script>
+<script src="../toc.js"></script>
 
 <!-- Work around some values being stored in localStorage wrapped in quotes -->
 <script>
@@ -127,7 +127,7 @@
     <!-- populated by js -->
     <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
     <noscript>
-        <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+        <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
     </noscript>
     <div id="sidebar-resize-handle" class="sidebar-resize-handle">
         <div class="sidebar-resize-indicator"></div>
@@ -142,8 +142,8 @@
             <i class="fa fa-bars"></i>
         </label>
 
-        <a href="index.html" class="navbar-brand">
-            <img class="navbar-brand-icon" src="assets/logo192.png" alt="BDFD Wiki Logo">
+        <a href="../index.html" class="navbar-brand">
+            <img class="navbar-brand-icon" src="../assets/logo192.png" alt="BDFD Wiki Logo">
             <span class="navbar-brand-text">BDFD Wiki</span>
         </a>
 
@@ -189,82 +189,91 @@
         <div id="content" class="content">
             <main>
                 <nav class="breadcrumb">
-                    <script src="theme/breadcrumbs.js"></script>
+                    <script src="../theme/breadcrumbs.js"></script>
                 </nav>
 
-                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/entityTransferPolicy.md" class="editPage">
+                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/bdscript/endsWith.md" class="editPage">
                     <i class='fa fa-edit' id="editPageIcon"></i>
                 </a>
 
-                <style>
-  .editPage {
-      visibility: hidden;
-  }
-</style>
-<h1 id="context"><a class="header" href="#context">Context</a></h1>
+                <h1 id="endswith"><a class="header" href="#endswith">$endsWith</a></h1>
+<p>Checks if the text ends with at least one of the provided suffixes. Returns <code>true</code> or <code>false</code>.</p>
+<h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
+<pre><code>$endsWith[Text;Suffix;...]
+</code></pre>
+<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
 <ul>
-<li>Bot Designer for Discord is a service provided by NilPointer Software.</li>
-<li>“Our service” refers to “Bot Designer for Discord”.</li>
-<li>“Bot” refers to data held by BDFD describing the behaviour of a <a href="https://discord.com/developers/docs">Discord Bot</a> on our service.</li>
-<li>“Hosting time” refers to the time duration left of a singular bot during which it will be hosted by our service.</li>
-<li>“Premium point” refers to BDFD premium in-app currency, granting users the ability for bots to have extended functionality for a limited time.</li>
-<li>“Premium time” refers to the time duration left for a singular bot during which it can access the extended functionality.
-Premium time is related, but not strictly linked, with hosting time. Premium time might end before hosting time, but not vice-versa.</li>
-<li>“Promocode” or “promo code” refers to a randomly generated string of characters used to gain hosting or premium time.</li>
-<li>“BDFD entity” or “entity” refers to any piece of data that is being held by BDFD, that ownership of it or itself can be transferred.
-In this policy, “entity” mainly refers to bots, hosting and premium time, and premium points.</li>
-<li>“Transfer request” refers to a request made by a user to BDFD developers for an entity transfer.
-These requests can be made through a ticket on our <a href="https://discord.gg/botdesigner">official Discord server</a>.</li>
+<li><code>Text</code> <code>(Type: String || Flag: Emptiable)</code>: The text to check.</li>
+<li><code>Suffix</code> <code>(Type: String || Flag: Emptiable)</code>: The suffix to look for. Separate more suffixes with <code>;</code>.</li>
 </ul>
-<h1 id="policy"><a class="header" href="#policy">Policy</a></h1>
-<ul>
-<li>
-<p>Entities that can be transferred can only be transferred through a transfer request by the user that holds ownership of that entity.</p>
-</li>
-<li>
-<p>Requesting users must provide proof of ownership of the entities in question for the request to be granted.</p>
-</li>
-<li>
-<p>BDFD Accounts can not be transferred in any way.</p>
-</li>
-<li>
-<p>Bots can only be transferred between BDFD accounts owned by a single user.</p>
-</li>
-<li>
-<p>Bot after its transfer retains any hosting or premium time the bot in question had left.</p>
-</li>
-<li>
-<p>A bot previously not assigned to any BDFD account can be transferred to an account of the user that holds ownership over the bot in question.</p>
-</li>
-<li>
-<p>Premium points can be transferred between BDFD accounts owned by a single user.</p>
-</li>
-<li>
-<p>Premium points can be donated for a giveaway promotion on our <a href="https://discord.gg/botdesigner">official Discord server</a>.</p>
-</li>
-<li>
-<p>Hosting and Premium time can only be transferred between bots owned by a single user.</p>
-</li>
-<li>
-<p>Hosting and Premium time can not be transferred to a promocode.</p>
-</li>
-<li>
-<p>Only premium time can be donated for a giveaway promotion on our <a href="https://discord.gg/botdesigner">official Discord server</a>.</p>
-</li>
-</ul>
-<hr />
-<p><em>Effective Date: 10 August, 2023.</em></p>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<pre><code>$nomention
+$endsWith[$message;.png;.jpg;.gif]
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        !example cat.png
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" verified author="BDFD Support" bot>
+        true
+    </discord-message>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example cat.PNG
+    </discord-message>
+    <discord-message author="BDFD Support" verified bot role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+        false
+    </discord-message>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example cat.png.txt
+    </discord-message>
+    <discord-message verified role-color="#378afa" author="BDFD Support" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+        false
+    </discord-message>
+</discord-messages>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note"></a>
+</div>
+<div>
+<p>The check is case-sensitive: <code>cat.PNG</code> doesn’t end with <code>.png</code>. Spaces in <code>Text</code> and in the suffixes are kept, so <code>$endsWith[hello ;hello]</code> returns <code>false</code>.</p>
+</div>
+</div>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning"></a>
+</div>
+<div>
+<p>An empty suffix always matches. A stray <code>;</code> at the end, like <code>$endsWith[$message;.png;]</code>, makes the function always return <code>true</code>.</p>
+</div>
+</div>
+<div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this"></a>
+</div>
+<div>
+<p>How <a href="./message.html"><code>$message</code></a> works?</p>
+</div>
+</div>
 
             </main>
 
             <nav class="nav-wrapper" aria-label="Page navigation">
                 <!-- Mobile navigation buttons -->
-                    <a rel="prev" href="FLOWCHART_CHANGELOG.html" class="mobile-nav-chapters previous"
+                    <a rel="prev" href="../bdscript/editSplitText.html" class="mobile-nav-chapters previous"
                        title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="guides/introduction.html" class="mobile-nav-chapters next"
+                    <a rel="next" href="../bdscript/findNumbers.html" class="mobile-nav-chapters next"
                        title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
@@ -275,16 +284,16 @@ These requests can be made through a ticket on our <a href="https://discord.gg/b
     </div>
 
     <nav class="nav-wide-wrapper" aria-label="Page navigation">
-        <a href="FLOWCHART_CHANGELOG.html" class="nav-chapters previous" title="Previous chapter"
+        <a href="../bdscript/editSplitText.html" class="nav-chapters previous" title="Previous chapter"
            aria-label="Previous chapter" aria-keyshortcuts="Left">
-            <a href="FLOWCHART_CHANGELOG.html" class="nav-chapters previous" title="Previous page"
+            <a href="../bdscript/editSplitText.html" class="nav-chapters previous" title="Previous page"
                aria-label="Previous page" aria-keyshortcuts="Left">
                 <i class="fa fa-angle-left"></i>
             </a>
 
-            <a href="guides/introduction.html" class="nav-chapters next" title="Next chapter"
+            <a href="../bdscript/findNumbers.html" class="nav-chapters next" title="Next chapter"
                aria-label="Next chapter" aria-keyshortcuts="Right">
-                <a href="guides/introduction.html" class="nav-chapters next" title="Next page"
+                <a href="../bdscript/findNumbers.html" class="nav-chapters next" title="Next page"
                    aria-label="Next page" aria-keyshortcuts="Right">
                     <i class="fa fa-angle-right"></i>
                 </a>
@@ -300,22 +309,22 @@ These requests can be made through a ticket on our <a href="https://discord.gg/b
         window.playground_copyable = true;
     </script>
 
-    <script src="elasticlunr.min.js" charset="utf-8"></script>
-    <script src="mark.min.js" charset="utf-8"></script>
-    <script src="theme/searcher.js" charset="utf-8"></script>
+    <script src="../elasticlunr.min.js" charset="utf-8"></script>
+    <script src="../mark.min.js" charset="utf-8"></script>
+    <script src="../theme/searcher.js" charset="utf-8"></script>
 
-<script src="clipboard.min.js" charset="utf-8"></script>
-<script src="highlight.js" charset="utf-8"></script>
-<script src="book.js" charset="utf-8"></script>
-<script src="theme/playground.js"></script>
+<script src="../clipboard.min.js" charset="utf-8"></script>
+<script src="../highlight.js" charset="utf-8"></script>
+<script src="../book.js" charset="utf-8"></script>
+<script src="../theme/playground.js"></script>
 
 <!-- Custom JS scripts -->
 
 
-<script src="theme/settings/code-hg.js" defer></script>
+<script src="../theme/settings/code-hg.js" defer></script>
 
 <!-- Override some theme attributes with the custom settings -->
-<script src="theme/settings/apply-settings.js"></script>
+<script src="../theme/settings/apply-settings.js"></script>
 </body>
 
 </html>

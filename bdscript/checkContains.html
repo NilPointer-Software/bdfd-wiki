@@ -197,7 +197,7 @@
                 </a>
 
                 <h1 id="checkcontains"><a class="header" href="#checkcontains">$checkContains</a></h1>
-<p>Checks if the ‘text’ contains at least one of the provided ‘phrases’.</p>
+<p>Checks if the text contains at least one of the provided phrases. Returns <code>true</code> or <code>false</code>.</p>
 <h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
 <pre><code>$checkContains[Text;Phrases;...]
 </code></pre>
@@ -211,25 +211,59 @@
 $checkContains[$message;hi;hello]
 </code></pre>
 <discord-messages>
-    <discord-message role-color="#E67E22" author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png">
+    <discord-message author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" role-color="#E67E22">
         !example bye
     </discord-message>
-    <discord-message author="BDFD Support" bot role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified role-color="#378afa" author="BDFD Support" bot>
         false
     </discord-message>
-    <discord-message author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" role-color="#E67E22">
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" author="RainbowKey">
         !example hello
     </discord-message>
-    <discord-message verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa" author="BDFD Support">
+    <discord-message verified author="BDFD Support" role-color="#378afa" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         true
     </discord-message>
     <discord-message author="RainbowKey" avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" role-color="#E67E22">
         !example hi bye
     </discord-message>
-    <discord-message author="BDFD Support" bot verified role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message verified author="BDFD Support" role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot>
+        true
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
+        !example Hello
+    </discord-message>
+    <discord-message role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support" bot>
+        false
+    </discord-message>
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
+        !example this is fine
+    </discord-message>
+    <discord-message author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified role-color="#378afa" bot>
         true
     </discord-message>
 </discord-messages>
+<div id="admonition-note" class="admonition admonish-note" role="note" aria-labelledby="admonition-note-title">
+<div class="admonition-title">
+<div id="admonition-note-title">
+<p>Note</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-note"></a>
+</div>
+<div>
+<p>The check is case-sensitive, so <code>Hello</code> doesn’t contain <code>hello</code>. It also looks for the phrase anywhere in the text, not as a whole word: <code>this is fine</code> contains <code>hi</code>, because “t<strong>hi</strong>s” has it inside.</p>
+</div>
+</div>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning"></a>
+</div>
+<div>
+<p>An empty phrase always matches. A stray <code>;</code> at the end, like <code>$checkContains[$message;hi;]</code>, makes the function always return <code>true</code>.</p>
+</div>
+</div>
 <div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
 <div class="admonition-title">
 <div id="admonition-what-is-this-title">
@@ -246,12 +280,12 @@ $checkContains[$message;hi;hello]
 
             <nav class="nav-wrapper" aria-label="Page navigation">
                 <!-- Mobile navigation buttons -->
-                    <a rel="prev" href="../bdscript/checkCondition.html" class="mobile-nav-chapters previous"
+                    <a rel="prev" href="../bdscript/charCount.html" class="mobile-nav-chapters previous"
                        title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="../bdscript/else.html" class="mobile-nav-chapters next"
+                    <a rel="next" href="../bdscript/cropText.html" class="mobile-nav-chapters next"
                        title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
@@ -262,16 +296,16 @@ $checkContains[$message;hi;hello]
     </div>
 
     <nav class="nav-wide-wrapper" aria-label="Page navigation">
-        <a href="../bdscript/checkCondition.html" class="nav-chapters previous" title="Previous chapter"
+        <a href="../bdscript/charCount.html" class="nav-chapters previous" title="Previous chapter"
            aria-label="Previous chapter" aria-keyshortcuts="Left">
-            <a href="../bdscript/checkCondition.html" class="nav-chapters previous" title="Previous page"
+            <a href="../bdscript/charCount.html" class="nav-chapters previous" title="Previous page"
                aria-label="Previous page" aria-keyshortcuts="Left">
                 <i class="fa fa-angle-left"></i>
             </a>
 
-            <a href="../bdscript/else.html" class="nav-chapters next" title="Next chapter"
+            <a href="../bdscript/cropText.html" class="nav-chapters next" title="Next chapter"
                aria-label="Next chapter" aria-keyshortcuts="Right">
-                <a href="../bdscript/else.html" class="nav-chapters next" title="Next page"
+                <a href="../bdscript/cropText.html" class="nav-chapters next" title="Next page"
                    aria-label="Next page" aria-keyshortcuts="Right">
                     <i class="fa fa-angle-right"></i>
                 </a>

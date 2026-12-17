@@ -1,0 +1,454 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js bdfd">
+
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>$addMentionableSelect - Bot Designer For Discord - Wiki</title>
+
+
+
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta name="description" content="The official documentation of BDFD. It covers guides, examples related to BDScript, BDJS and as well features too.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#633fb3">
+    <meta name="og:image" content="https://app.botdesignerdiscord.com/icons/Icon-512.png">
+    <meta name="format-detection" content="telephone=no"/>
+
+    <!-- Apply user settings early to prevent layout shift -->
+    <script>
+        (function() {
+            try {
+                var data = JSON.parse(localStorage.getItem("json"));
+                if (data) {
+                    var style = document.documentElement.style;
+                    if (data["text-font"]) style.fontFamily = data["text-font"];
+                    if (data["text-size"]) style.fontSize = data["text-size"];
+                    if (data["text-hg"]) style.textShadow = data["text-hg"];
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" type="image/png" href="../favicon.png">
+
+    <link rel="stylesheet" href="../theme/css/variables.css">
+    <link rel="stylesheet" href="../theme/css/general.css">
+    <link rel="stylesheet" href="../theme/css/chrome.css">
+    <link rel="stylesheet" href="../theme/css/print.css" media="print">
+
+    <!-- Discord Components -->
+    <script type="module"
+            src="../assets/vendor/discord-components/skyra-discord-components-core.js"></script>
+
+    <!-- Fonts - preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Source+Code+Pro:wght@500&family=Montserrat&display=swap">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" href="../highlight.css">
+    <link rel="stylesheet" href="../tomorrow-night.css">
+    <link rel="stylesheet" href="../ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".././src/theme/mdbook-admonish.css">
+
+    <!-- Basic analytics setup -->
+    <script defer src="https://analytics.nilpointer.software/script.js" data-website-id="2a3354b3-c97b-4538-a9a3-cee0f91af3f3"></script>
+</head>
+
+<body>
+<!-- Provide site root to javascript -->
+<script>
+    var path_to_root = "../";
+    var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "bdfd" : "bdfd";
+</script>
+<!-- Start loading toc.js asap -->
+<script src="../toc.js"></script>
+
+<!-- Work around some values being stored in localStorage wrapped in quotes -->
+<script>
+    try {
+        var theme = localStorage.getItem('mdbook-theme');
+        var sidebar = localStorage.getItem('mdbook-sidebar');
+
+        if (theme.startsWith('"') && theme.endsWith('"')) {
+            localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+        }
+
+        if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+            localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+        }
+    } catch (e) {
+    }
+</script>
+
+<!-- Set the theme before any content is loaded, prevents flash -->
+<script>
+    var theme;
+    try {
+        theme = localStorage.getItem('mdbook-theme');
+    } catch (e) {
+    }
+    if (theme === null || theme === undefined) {
+        theme = default_theme;
+    }
+    const html = document.documentElement;
+    html.classList.remove('bdfd')
+    html.classList.add(theme);
+    html.classList.add("js");
+</script>
+
+<input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+<!-- Hide / unhide sidebar before it is displayed -->
+<script>
+    var sidebar = null;
+    var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+    if (document.body.clientWidth >= 1080) {
+        try {
+            sidebar = localStorage.getItem('mdbook-sidebar');
+        } catch (e) {
+        }
+        sidebar = sidebar || 'visible';
+    } else {
+        sidebar = 'hidden';
+    }
+    sidebar_toggle.checked = sidebar === 'visible';
+    html.classList.remove('sidebar-visible');
+    html.classList.add("sidebar-" + sidebar);
+</script>
+
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+    <!-- populated by js -->
+    <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+    <noscript>
+        <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+    </noscript>
+    <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+        <div class="sidebar-resize-indicator"></div>
+    </div>
+</nav>
+
+<div id="menu-bar" class="menu-bar">
+    <div id="menu-bar-sticky-container">
+        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor"
+               title="Toggle Table of Contents" aria-label="Toggle Table of Contents"
+               aria-controls="sidebar">
+            <i class="fa fa-bars"></i>
+        </label>
+
+        <a href="../index.html" class="navbar-brand">
+            <img class="navbar-brand-icon" src="../assets/logo192.png" alt="BDFD Wiki Logo">
+            <span class="navbar-brand-text">BDFD Wiki</span>
+        </a>
+
+        <div class="menu-buttons">
+            <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)"
+                    aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S"
+                    aria-controls="searchbar">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+
+        <h1 class="menu-title">Bot Designer For Discord</h1>
+    </div>
+</div>
+
+<div class="navbar-spacer"></div>
+
+<div id="page-wrapper" class="page-wrapper">
+    <div class="page">
+
+            <div id="search-wrapper" class="hidden">
+                <form id="searchbar-outer" class="searchbar-outer">
+                    <input type="search" name="search" id="searchbar" name="searchbar" placeholder="Search documentation..."
+                           aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    <div class="search-hint">Press <kbd>ESC</kbd> or click outside to close</div>
+                </form>
+                <div id="searchresults-outer" class="searchresults-outer hidden">
+                    <div id="searchresults-header" class="searchresults-header"></div>
+                    <ul id="searchresults">
+                    </ul>
+                </div>
+            </div>
+
+        <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+        <script>
+            document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+            document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+            Array.from(document.querySelectorAll('#sidebar a')).forEach(function (link) {
+                link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+            });
+        </script>
+
+        <div id="content" class="content">
+            <main>
+                <nav class="breadcrumb">
+                    <script src="../theme/breadcrumbs.js"></script>
+                </nav>
+
+                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/bdscript/addMentionableSelect.md" class="editPage">
+                    <i class='fa fa-edit' id="editPageIcon"></i>
+                </a>
+
+                <h1 id="addmentionableselect"><a class="header" href="#addmentionableselect">$addMentionableSelect</a></h1>
+<div class="functionTags">
+  <span id="ComponentTag">Components v2</span>
+</div>
+<p>Adds a mentionable select menu, which lets the user pick members and roles of the server in one list. Discord fills in the list, so you don’t add options. The menu can go in a Components V2 message, inside an <a href="./addActionRow.html">action row</a>, or in a <a href="./newModal.html">modal</a>, inside a <a href="./addLabel.html">label</a>.</p>
+<h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
+<pre><code>$addMentionableSelect[Select Menu ID;Placeholder;Min Values;Max Values;Disabled;Action Row ID / Label ID]
+</code></pre>
+<div id="admonition-limit" class="admonition admonish-warning" role="note" aria-labelledby="admonition-limit-title">
+<div class="admonition-title">
+<div id="admonition-limit-title">
+<p>Limit</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-limit"></a>
+</div>
+<div>
+<p>An action row holds one select menu and nothing else, so it can’t also have buttons. A message can have at most 40 components.</p>
+</div>
+</div>
+<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<ul>
+<li><code>Select Menu ID</code> <code>(Type: String || Flag: Required)</code>: The ID of the menu, up to 100 characters. In a message, picking users or roles runs the <a href="../callbacks/onInteractionComplex.html"><code>$onInteraction[]</code></a> command with this ID. In a modal, it’s the field ID you read with <a href="./input.html"><code>$input[]</code></a> or <a href="./inputValues.html"><code>$inputValues[]</code></a>.</li>
+<li><code>Placeholder</code> <code>(Type: String || Flag: Emptiable)</code>: The text shown while nothing is picked, up to 150 characters.</li>
+<li><code>Min Values</code> <code>(Type: Integer || Flag: Emptiable)</code>: The fewest users and roles the user must pick, from <code>0</code> to <code>25</code>. Empty means <code>0</code>.</li>
+<li><code>Max Values</code> <code>(Type: Integer || Flag: Emptiable)</code>: The most users and roles the user can pick, from <code>1</code> to <code>25</code>. Empty or <code>0</code> means <code>1</code>. <code>Min Values</code> can’t be greater than <code>Max Values</code>.</li>
+<li><code>Disabled</code> <code>(Type: Bool || Flag: Emptiable)</code>: If set to <code>yes</code>, the menu is shown but can’t be used. Defaults to <code>no</code>.</li>
+<li><code>Action Row ID / Label ID</code> <code>(Type: String || Flag: Required)</code>: In a message, the ID of the <a href="./addActionRow.html">action row</a> to put the menu in. In a modal, the ID of the <a href="./addLabel.html">label</a> to put it in.</li>
+</ul>
+<div id="admonition-tip" class="admonition admonish-tip" role="note" aria-labelledby="admonition-tip-title">
+<div class="admonition-title">
+<div id="admonition-tip-title">
+<p>Tip</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-tip"></a>
+</div>
+<div>
+<p>To have users or roles already picked when the menu appears, use <a href="./addSelectDefaultValue.html"><code>$addSelectDefaultValue[]</code></a> with the <code>user</code> or <code>role</code> type.</p>
+</div>
+</div>
+<h2 id="messages-and-modals"><a class="header" href="#messages-and-modals">Messages and Modals</a></h2>
+<ul>
+<li><strong>In a message:</strong> add an action row with <a href="./addActionRow.html"><code>$addActionRow[]</code></a> first and pass its ID. Read the picked users with <a href="./getMentionableSelectUserIDs.html"><code>$getMentionableSelectUserIDs[]</code></a>, <a href="./getMentionableSelectUserID.html"><code>$getMentionableSelectUserID[]</code></a> or <a href="./getMentionableSelectUserCount.html"><code>$getMentionableSelectUserCount</code></a> in the <code>$onInteraction[]</code> command.</li>
+<li><strong>In a modal:</strong> add a label with <a href="./addLabel.html"><code>$addLabel[]</code></a> first and pass its ID. <code>Min Values</code> set to <code>0</code> makes the field optional. <code>Disabled</code> can’t be <code>yes</code> in a modal. <a href="./inputValues.html"><code>$inputValues[]</code></a> returns the IDs of all picked users and roles, and <a href="./input.html"><code>$input[]</code></a> the first one.</li>
+</ul>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-info"></a>
+</div>
+<div>
+<p>In a message, these functions return only the users that were picked and skip the roles. If you need the picked roles, use a separate <a href="./addRoleSelect.html"><code>$addRoleSelect[]</code></a> menu.</p>
+</div>
+</div>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<pre><code>$nomention
+$addTextDisplay[Who should get the reminder? Pick users, roles or both.]
+$addActionRow[pingRow]
+$addMentionableSelect[pingTargets;Pick users or roles;1;10;no;pingRow]
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot author="BDFD Support" role-color="#378afa" verified>
+        Who should get the reminder? Pick users, roles or both.
+    </discord-message>
+</discord-messages>
+<p>Under the text, the message has a menu with the placeholder “Pick users or roles”.</p>
+<div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this"></a>
+</div>
+<div>
+<p>How <a href="./addTextDisplay.html"><code>$addTextDisplay[]</code></a> and <a href="./addActionRow.html"><code>$addActionRow[]</code></a> work?</p>
+</div>
+</div>
+<h3 id="reading-the-picks"><a class="header" href="#reading-the-picks">Reading the Picks</a></h3>
+<ol>
+<li>
+<p>Create two commands.</p>
+<ul>
+<li>Code with trigger <code>!example</code>: the code from the example above.</li>
+<li>Code with trigger <code>$onInteraction[pingTargets]</code>:
+<pre><code>$nomention
+$ephemeral
+You picked $getMentionableSelectUserCount user(s): $getMentionableSelectUserIDs[]
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p>Run <code>!example</code> and pick yourself and one role in the menu.</p>
+</li>
+</ol>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message verified author="BDFD Support" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa">
+        Who should get the reminder? Pick users, roles or both.
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified ephemeral author="BDFD Support" bot role-color="#378afa">
+        You picked 1 user(s): 390515191819010058
+    </discord-message>
+</discord-messages>
+<p>The role isn’t counted, because the functions return only users.</p>
+<div id="admonition-why-ephemeral" class="admonition admonish-note" role="note" aria-labelledby="admonition-why-ephemeral-title">
+<div class="admonition-title">
+<div id="admonition-why-ephemeral-title">
+<p>Why $ephemeral?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-why-ephemeral"></a>
+</div>
+<div>
+<p>The menu is part of a Components V2 message, and only a Components V2 response can edit that message. <a href="./ephemeral.html"><code>$ephemeral</code></a> sends the text as a new hidden message instead. Use <a href="./responseMode.html"><code>$responseMode[reply]</code></a> to send it as a new message everyone can see.</p>
+</div>
+</div>
+<h3 id="in-a-modal"><a class="header" href="#in-a-modal">In a Modal</a></h3>
+<p>Modals only open in response to a slash command, a button or a select menu, so this example needs a button.</p>
+<ol>
+<li>
+<p>Create three commands.</p>
+<ul>
+<li>
+<p>Code with trigger <code>!example</code>:</p>
+<pre><code>$nomention
+Ready to sign up?
+$addButton[no;signup;Sign up;primary]
+</code></pre>
+</li>
+<li>
+<p>Code with trigger <code>$onInteraction[signup]</code>:</p>
+<pre><code>$newModal[signupForm;Sign Up]
+$addLabel[pingLabel;Who should we notify?]
+$addMentionableSelect[pingField;Pick users or roles;1;3;no;pingLabel]
+</code></pre>
+</li>
+<li>
+<p>Code with trigger <code>$onInteraction[signupForm]</code>:</p>
+<pre><code>$nomention
+$ephemeral
+Notify: $inputValues[pingField]
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p>Run <code>!example</code>, click <strong>Sign up</strong>, pick yourself and one role, and submit the modal.</p>
+</li>
+</ol>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support" role-color="#378afa">
+        Ready to sign up?
+        <discord-attachments slot="components">
+            <discord-action-row>
+                <discord-button type="primary">
+                    Sign up
+                </discord-button>
+            </discord-action-row>
+        </discord-attachments>
+    </discord-message>
+    <discord-message ephemeral role-color="#378afa" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support">
+        Notify: 390515191819010058, 1158451248756457512
+    </discord-message>
+</discord-messages>
+<div id="admonition-what-is-this-1" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-1-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-1-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this-1"></a>
+</div>
+<div>
+<p>How <a href="./addButton.html"><code>$addButton[]</code></a>, <a href="./newModal.html"><code>$newModal[]</code></a>, <a href="./addLabel.html"><code>$addLabel[]</code></a> and <a href="./inputValues.html"><code>$inputValues[]</code></a> work?</p>
+</div>
+</div>
+<h2 id="related-functions"><a class="header" href="#related-functions">Related Functions</a></h2>
+<ul>
+<li><a href="./addStringSelect.html"><code>$addStringSelect[]</code></a></li>
+<li><a href="./addUserSelect.html"><code>$addUserSelect[]</code></a></li>
+<li><a href="./addRoleSelect.html"><code>$addRoleSelect[]</code></a></li>
+<li><a href="./addSelectDefaultValue.html"><code>$addSelectDefaultValue[]</code></a></li>
+</ul>
+
+            </main>
+
+            <nav class="nav-wrapper" aria-label="Page navigation">
+                <!-- Mobile navigation buttons -->
+                    <a rel="prev" href="../bdscript/addLabel.html" class="mobile-nav-chapters previous"
+                       title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next" href="../bdscript/addRadioGroup.html" class="mobile-nav-chapters next"
+                       title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+
+                <div style="clear: both"></div>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="nav-wide-wrapper" aria-label="Page navigation">
+        <a href="../bdscript/addLabel.html" class="nav-chapters previous" title="Previous chapter"
+           aria-label="Previous chapter" aria-keyshortcuts="Left">
+            <a href="../bdscript/addLabel.html" class="nav-chapters previous" title="Previous page"
+               aria-label="Previous page" aria-keyshortcuts="Left">
+                <i class="fa fa-angle-left"></i>
+            </a>
+
+            <a href="../bdscript/addRadioGroup.html" class="nav-chapters next" title="Next chapter"
+               aria-label="Next chapter" aria-keyshortcuts="Right">
+                <a href="../bdscript/addRadioGroup.html" class="nav-chapters next" title="Next page"
+                   aria-label="Next page" aria-keyshortcuts="Right">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+            </a>
+    </a>
+    </nav>
+
+</div>
+
+
+
+    <script>
+        window.playground_copyable = true;
+    </script>
+
+    <script src="../elasticlunr.min.js" charset="utf-8"></script>
+    <script src="../mark.min.js" charset="utf-8"></script>
+    <script src="../theme/searcher.js" charset="utf-8"></script>
+
+<script src="../clipboard.min.js" charset="utf-8"></script>
+<script src="../highlight.js" charset="utf-8"></script>
+<script src="../book.js" charset="utf-8"></script>
+<script src="../theme/playground.js"></script>
+
+<!-- Custom JS scripts -->
+
+
+<script src="../theme/settings/code-hg.js" defer></script>
+
+<!-- Override some theme attributes with the custom settings -->
+<script src="../theme/settings/apply-settings.js"></script>
+</body>
+
+</html>

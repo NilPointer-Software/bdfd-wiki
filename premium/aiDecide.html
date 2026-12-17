@@ -212,7 +212,8 @@
 <a class="admonition-anchor-link" href="#admonition-ai-quota"></a>
 </div>
 <div>
-<p>Each call to <code>$aiDecide[]</code> consumes tokens from your daily quota. Use <a href="./aiQuota.html"><code>$aiQuota</code></a> to check how many tokens you have left.</p>
+<p>Each call to <code>$aiDecide[]</code> uses tokens for the content and question, plus a short built-in instruction and the one-word answer. About <a href="./ai.html">4 characters</a> = <a href="./aiQuota.html">1 token</a>. Use <a href="./aiQuota.html"><code>$aiQuota</code></a> to check how many tokens you have left.</p>
+<p>Premium bots get 30,000 tokens a day, counted over the last 24 hours. After that, or on a bot without premium, AI tokens bought for the bot owner’s account are used. When no tokens are left, the function returns an error.</p>
 </div>
 </div>
 <h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
@@ -221,7 +222,7 @@
 <li><code>Question</code> <code>(Type: String || Flag: Required)</code>: A yes/no question about the content, for example: “Does this message contain profanity?”.</li>
 </ul>
 <h3 id="returns"><a class="header" href="#returns">Returns</a></h3>
-<p>Returns <code>true</code> if the AI answers yes, or <code>false</code> if it answers no.</p>
+<p>Returns <code>true</code> if the AI answers yes, or <code>false</code> otherwise (also when the AI’s answer is unclear).</p>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <pre><code>$nomention
 $if[$aiDecide[$message;Is this message a question?]==true]
@@ -231,10 +232,10 @@ $else
 $endif
 </code></pre>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" author="RainbowKey" role-color="#E67E22">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/803569638084313098/1c0a70609cdd326f9265bb2040e83b7e.png" role-color="#E67E22" author="RainbowKey">
         !example What time is it?
     </discord-message>
-    <discord-message role-color="#378afa" verified author="BDFD Support" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message role-color="#378afa" verified bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support">
         That looks like a question!
     </discord-message>
 </discord-messages>
@@ -253,12 +254,12 @@ $endif
 
             <nav class="nav-wrapper" aria-label="Page navigation">
                 <!-- Mobile navigation buttons -->
-                    <a rel="prev" href="../premium/ai.html" class="mobile-nav-chapters previous"
+                    <a rel="prev" href="../premium/aiAgent.html" class="mobile-nav-chapters previous"
                        title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="../premium/aiWithCtx.html" class="mobile-nav-chapters next"
+                    <a rel="next" href="../premium/aiDecideWithCtx.html" class="mobile-nav-chapters next"
                        title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
@@ -269,16 +270,16 @@ $endif
     </div>
 
     <nav class="nav-wide-wrapper" aria-label="Page navigation">
-        <a href="../premium/ai.html" class="nav-chapters previous" title="Previous chapter"
+        <a href="../premium/aiAgent.html" class="nav-chapters previous" title="Previous chapter"
            aria-label="Previous chapter" aria-keyshortcuts="Left">
-            <a href="../premium/ai.html" class="nav-chapters previous" title="Previous page"
+            <a href="../premium/aiAgent.html" class="nav-chapters previous" title="Previous page"
                aria-label="Previous page" aria-keyshortcuts="Left">
                 <i class="fa fa-angle-left"></i>
             </a>
 
-            <a href="../premium/aiWithCtx.html" class="nav-chapters next" title="Next chapter"
+            <a href="../premium/aiDecideWithCtx.html" class="nav-chapters next" title="Next chapter"
                aria-label="Next chapter" aria-keyshortcuts="Right">
-                <a href="../premium/aiWithCtx.html" class="nav-chapters next" title="Next page"
+                <a href="../premium/aiDecideWithCtx.html" class="nav-chapters next" title="Next page"
                    aria-label="Next page" aria-keyshortcuts="Right">
                     <i class="fa fa-angle-right"></i>
                 </a>

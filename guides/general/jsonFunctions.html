@@ -353,17 +353,56 @@ Balance key: $json[balance]
 <blockquote>
 <p>Therefore, we should set big numbers as strings.</p>
 </blockquote>
-<h2 id="jsonunset"><a class="header" href="#jsonunset">$jsonUnset</a></h2>
-<p><code>$jsonUnset</code> removes the value at the specified JSON key.<br />
-In short, the opposite of the <a href="#jsonset"><code>$jsonSet</code></a> function.</p>
+<h2 id="jsonsetjson"><a class="header" href="#jsonsetjson">$jsonSetJSON</a></h2>
+<p><code>$jsonSetJSON</code> sets or replaces the value at the specified JSON key. Unlike <a href="#jsonset"><code>$jsonSet</code></a>, the value is read as JSON, so you can set an object, an array, <code>true</code>, <code>null</code> or any other JSON value in one go.</p>
 <h3 id="syntax-4"><a class="header" href="#syntax-4">Syntax</a></h3>
-<pre><code>$jsonUnset[Key;...]
+<pre><code>$jsonSetJSON[Key;...;JSON]
 </code></pre>
 <h4 id="parameters-4"><a class="header" href="#parameters-4">Parameters</a></h4>
 <ul>
+<li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key where the value will be set or replaced. Keys that don’t exist yet are created.</li>
+<li><code>JSON</code> <code>(Type: String || Flag: Required)</code>: The JSON value to set, for example <code>{"level": 5}</code>, <code>[1, 2, 3\]</code> or <code>"text"</code>. A plain word without quotes isn’t valid JSON and returns an error.</li>
+</ul>
+<div id="admonition-warning" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-title">
+<div class="admonition-title">
+<div id="admonition-warning-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning"></a>
+</div>
+<div>
+<p>Escape every <code>]</code> inside the JSON value as <code>\]</code>, the same way as in <a href="#jsonparse"><code>$jsonParse</code></a>.</p>
+</div>
+</div>
+<h3 id="example-2"><a class="header" href="#example-2">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{"username": "Kuba"}]
+$jsonSetJSON[profile;{"level": 5, "badges": ["early", "helper"\]}]
+$jsonSet[note;{"level": 5}]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
+        !example
+    </discord-message>
+    <discord-message verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot role-color="#378afa">
+        {"note":"{\"level\": 5}","profile":{"badges":["early","helper"],"level":5},"username":"Kuba"}
+    </discord-message>
+</discord-messages>
+<blockquote>
+<p><code>$jsonSetJSON</code> stored <code>profile</code> as an object, while <code>$jsonSet</code> stored <code>note</code> as a string.</p>
+</blockquote>
+<h2 id="jsonunset"><a class="header" href="#jsonunset">$jsonUnset</a></h2>
+<p><code>$jsonUnset</code> removes the value at the specified JSON key.<br />
+In short, the opposite of the <a href="#jsonset"><code>$jsonSet</code></a> function.</p>
+<h3 id="syntax-5"><a class="header" href="#syntax-5">Syntax</a></h3>
+<pre><code>$jsonUnset[Key;...]
+</code></pre>
+<h4 id="parameters-5"><a class="header" href="#parameters-5">Parameters</a></h4>
+<ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key which will be unset.</li>
 </ul>
-<h3 id="example-2"><a class="header" href="#example-2">Example</a></h3>
+<h3 id="example-3"><a class="header" href="#example-3">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "username": "NightNutSky",
@@ -388,10 +427,10 @@ Age: $json[identity;age] years old]
 <p><img src="https://user-images.githubusercontent.com/70456337/213921355-924d2647-86ff-4fc8-ac76-8edff1f82b51.png" alt="" /></p>
 <h2 id="jsonclear"><a class="header" href="#jsonclear">$jsonClear</a></h2>
 <p><code>$jsonClear</code> clears out the current JSON object.</p>
-<h3 id="syntax-5"><a class="header" href="#syntax-5">Syntax</a></h3>
+<h3 id="syntax-6"><a class="header" href="#syntax-6">Syntax</a></h3>
 <pre><code>$jsonClear
 </code></pre>
-<h3 id="example-3"><a class="header" href="#example-3">Example</a></h3>
+<h3 id="example-4"><a class="header" href="#example-4">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "username": "NightNutSky",
@@ -411,24 +450,65 @@ Username: $optOff[$json[username]]
 <blockquote>
 <p>Returns an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
 </blockquote>
-<h3 id="syntax-6"><a class="header" href="#syntax-6">Syntax</a></h3>
+<h3 id="syntax-7"><a class="header" href="#syntax-7">Syntax</a></h3>
 <pre><code>$jsonExists[Key;...]
 </code></pre>
-<h4 id="parameters-5"><a class="header" href="#parameters-5">Parameters</a></h4>
+<h4 id="parameters-6"><a class="header" href="#parameters-6">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key which will be checked.</li>
 </ul>
 <h3 id="examples-2"><a class="header" href="#examples-2">Examples</a></h3>
 <p>See examples further down the guide.</p>
+<h2 id="jsonkeys"><a class="header" href="#jsonkeys">$jsonKeys</a></h2>
+<p><code>$jsonKeys</code> lists the keys of a JSON object, sorted alphabetically and joined with the given separator.</p>
+<blockquote>
+<p>Returns an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
+</blockquote>
+<h3 id="syntax-8"><a class="header" href="#syntax-8">Syntax</a></h3>
+<pre><code>$jsonKeys[Key;...;Separator]
+</code></pre>
+<h4 id="parameters-7"><a class="header" href="#parameters-7">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the object whose keys will be listed. Leave it empty to list the keys of the root object.</li>
+<li><code>Separator</code> <code>(Type: String || Flag: Emptiable)</code>: The separator placed between the keys. Pick one that the keys don’t contain.</li>
+</ul>
+<div id="admonition-warning-1" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-1-title">
+<div class="admonition-title">
+<div id="admonition-warning-1-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-1"></a>
+</div>
+<div>
+<p><code>$jsonKeys</code> returns an error if the key doesn’t exist or doesn’t hold an object (for example, an array or a string), or, when the key is empty, if the root isn’t an object.</p>
+</div>
+</div>
+<h3 id="example-5"><a class="header" href="#example-5">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "username": "Kuba",
+    "inventory": {"sword": 1, "apple": 12, "shield": 2}
+}]
+Top-level keys: $jsonKeys[;, ]
+Items: $jsonKeys[inventory;, ]
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support" role-color="#378afa" bot>
+        Top-level keys: inventory, username<br />Items: apple, shield, sword
+    </discord-message>
+</discord-messages>
 <h2 id="jsonstringify"><a class="header" href="#jsonstringify">$jsonStringify</a></h2>
 <p><code>$jsonStringify</code> turns the current JSON object into a string value.</p>
 <blockquote>
 <p>The <code>$jsonStringify</code> function will return an empty string if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
 </blockquote>
-<h3 id="syntax-7"><a class="header" href="#syntax-7">Syntax</a></h3>
+<h3 id="syntax-9"><a class="header" href="#syntax-9">Syntax</a></h3>
 <pre><code>$jsonStringify
 </code></pre>
-<h3 id="example-4"><a class="header" href="#example-4">Example</a></h3>
+<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "computer": [{
@@ -451,14 +531,14 @@ $jsonStringify
 <blockquote>
 <p>The <code>$jsonPretty</code> function will return an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
 </blockquote>
-<h3 id="syntax-8"><a class="header" href="#syntax-8">Syntax</a></h3>
+<h3 id="syntax-10"><a class="header" href="#syntax-10">Syntax</a></h3>
 <pre><code>$jsonPretty[Indent length]
 </code></pre>
-<h4 id="parameters-6"><a class="header" href="#parameters-6">Parameters</a></h4>
+<h4 id="parameters-8"><a class="header" href="#parameters-8">Parameters</a></h4>
 <ul>
 <li><code>Indent length</code> <code>(Type: Integer || Flag: Required)</code>: The length of the indentation. Usually it’s <code>2</code> or <code>4</code>.</li>
 </ul>
-<h3 id="example-5"><a class="header" href="#example-5">Example</a></h3>
+<h3 id="example-7"><a class="header" href="#example-7">Example</a></h3>
 <pre><code>$nomention
 $disableInnerSpaceRemoval
 $jsonParse[{"computer":[{"apps":{"software":["BlueStacks","Krita","Visual Studio Code"\],"games":["GTA 5","RDR 2","CS:GO","Cyberpunk 2077"\]}},{"cpu":"Intel","gpu":"NVIDIA","ram":"XPG"}\]
@@ -472,14 +552,14 @@ $jsonPretty[4]
 <p><img src="https://user-images.githubusercontent.com/70456337/214135087-1ea9ed9c-40ab-4c29-b5c6-d0da83478487.png" alt="" /></p>
 <h2 id="jsonarray"><a class="header" href="#jsonarray">$jsonArray</a></h2>
 <p><code>$jsonArray</code> marks a specified JSON key as an array.</p>
-<h3 id="syntax-9"><a class="header" href="#syntax-9">Syntax</a></h3>
+<h3 id="syntax-11"><a class="header" href="#syntax-11">Syntax</a></h3>
 <pre><code>$jsonArray[Key;...]
 </code></pre>
-<h4 id="parameters-7"><a class="header" href="#parameters-7">Parameters</a></h4>
+<h4 id="parameters-9"><a class="header" href="#parameters-9">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key which will be marked as an array.</li>
 </ul>
-<h3 id="example-6"><a class="header" href="#example-6">Example</a></h3>
+<h3 id="example-8"><a class="header" href="#example-8">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "games": ""
@@ -496,14 +576,14 @@ $optOff[$jsonPretty[4]]
 <p><img src="https://user-images.githubusercontent.com/70456337/214134895-216af646-c494-4328-a43d-a93e6c13859d.png" alt="" /></p>
 <h2 id="jsonarraycount"><a class="header" href="#jsonarraycount">$jsonArrayCount</a></h2>
 <p><code>$jsonArrayCount</code> counts the elements in the specified JSON key.</p>
-<h3 id="syntax-10"><a class="header" href="#syntax-10">Syntax</a></h3>
+<h3 id="syntax-12"><a class="header" href="#syntax-12">Syntax</a></h3>
 <pre><code>$jsonArrayCount[Key;...]
 </code></pre>
-<h4 id="parameters-8"><a class="header" href="#parameters-8">Parameters</a></h4>
+<h4 id="parameters-10"><a class="header" href="#parameters-10">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key where the elements will be counted.</li>
 </ul>
-<h3 id="example-7"><a class="header" href="#example-7">Example</a></h3>
+<h3 id="example-9"><a class="header" href="#example-9">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "computer": [{
@@ -522,20 +602,58 @@ $onlyIf[$jsonExists[computer;0;apps;$message]==true;The specified category doesn
 The count of the `$message` apps is $jsonArrayCount[computer;0;apps;$message]. 
 </code></pre>
 <p><img src="https://user-images.githubusercontent.com/70456337/213921410-502456f6-b2dc-4423-849f-40f7adecdc40.png" alt="" /></p>
+<h2 id="jsonarraysum"><a class="header" href="#jsonarraysum">$jsonArraySum</a></h2>
+<p><code>$jsonArraySum</code> adds up the numbers in a JSON array. Numbers stored as strings, like <code>"30"</code>, count as numbers too.</p>
+<blockquote>
+<p>Returns an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
+</blockquote>
+<h3 id="syntax-13"><a class="header" href="#syntax-13">Syntax</a></h3>
+<pre><code>$jsonArraySum[Key;...]
+</code></pre>
+<h4 id="parameters-11"><a class="header" href="#parameters-11">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array to add up. Leave it empty if the root of the JSON is the array.</li>
+</ul>
+<div id="admonition-warning-2" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-2-title">
+<div class="admonition-title">
+<div id="admonition-warning-2-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-2"></a>
+</div>
+<div>
+<p>Every element of the array has to be a number. If one isn’t (text, <code>true</code>/<code>false</code>, <code>null</code>, an object or an array), the function returns an error that says which element (by position) isn’t a number. An empty array returns <code>0</code>. The result is rounded to 10 decimal places.</p>
+</div>
+</div>
+<h3 id="example-10"><a class="header" href="#example-10">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "scores": [12, 7.5, "30", -4\]
+}]
+Total score: $jsonArraySum[scores]
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        !example
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" role-color="#378afa" verified bot>
+        Total score: 45.5
+    </discord-message>
+</discord-messages>
 <h2 id="jsonarrayindex"><a class="header" href="#jsonarrayindex">$jsonArrayIndex</a></h2>
 <p><code>$jsonArrayIndex</code> gets the array index of a given value.</p>
 <blockquote>
 <p>The <code>$jsonArrayIndex</code> function will return <code>-1</code> if value not found and will return an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
 </blockquote>
-<h3 id="syntax-11"><a class="header" href="#syntax-11">Syntax</a></h3>
+<h3 id="syntax-14"><a class="header" href="#syntax-14">Syntax</a></h3>
 <pre><code>$jsonArrayIndex[Key;...;Value]
 </code></pre>
-<h4 id="parameters-9"><a class="header" href="#parameters-9">Parameters</a></h4>
+<h4 id="parameters-12"><a class="header" href="#parameters-12">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key where the value will be searched for.</li>
 <li><code>Value</code> <code>(Type: String, Integer, Float || Flag: Required)</code>: The value to search for.</li>
 </ul>
-<h3 id="example-8"><a class="header" href="#example-8">Example</a></h3>
+<h3 id="example-11"><a class="header" href="#example-11">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "computer": [{
@@ -553,17 +671,119 @@ $jsonParse[{
 The $message's index in `apps/software` is $jsonArrayIndex[computer;0;apps;software;$message].
 </code></pre>
 <p><img src="https://user-images.githubusercontent.com/70456337/216845225-6830bc2b-616c-4fc6-932e-ed38be86cd4b.png" alt="" /></p>
+<h2 id="jsonarrayfind"><a class="header" href="#jsonarrayfind">$jsonArrayFind</a></h2>
+<p><code>$jsonArrayFind</code> finds the first object in a JSON array whose field equals the given value, and returns one of its fields. Use it to look up an entry in a list of objects, like a shop item by its ID or a player by their name.</p>
+<blockquote>
+<p>Returns an empty result if no object matches, if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
+</blockquote>
+<h3 id="syntax-15"><a class="header" href="#syntax-15">Syntax</a></h3>
+<pre><code>$jsonArrayFind[Key;...;Field;Value;Result field]
+</code></pre>
+<h4 id="parameters-13"><a class="header" href="#parameters-13">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array to search. Leave it empty if the root of the JSON is the array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal.</li>
+<li><code>Result field</code> <code>(Type: String || Flag: Emptiable)</code>: The field to return from the object that was found. Leave it empty to get the whole object as JSON.</li>
+</ul>
+<div id="admonition-info" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-title">
+<div class="admonition-title">
+<div id="admonition-info-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-info"></a>
+</div>
+<div>
+<p>Values are compared as text, so <code>456</code> finds both <code>456</code> and <code>"456"</code>, and an empty value finds <code>null</code>. Elements that aren’t objects, and objects without the field, are skipped.</p>
+</div>
+</div>
+<div id="admonition-warning-3" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-3-title">
+<div class="admonition-title">
+<div id="admonition-warning-3-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-3"></a>
+</div>
+<div>
+<p>Store Discord IDs and other long numbers as text, like <code>"390515191819010058"</code>. A JSON number that long loses its last digits, so it can’t be found. The function returns an error if the key doesn’t exist or isn’t an array.</p>
+</div>
+</div>
+<h3 id="example-12"><a class="header" href="#example-12">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "items": [
+        {"id": "sword", "name": "Iron Sword", "price": 150},
+        {"id": "shield", "name": "Wooden Shield", "price": 80}
+    \]
+}]
+Shield price: $jsonArrayFind[items;id;shield;price]
+Whole item: $jsonArrayFind[items;id;sword;]
+Missing item: $jsonArrayFind[items;id;bow;price]
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message role-color="#378afa" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot>
+        Shield price: 80<br />Whole item: {"id":"sword","name":"Iron Sword","price":150}<br />Missing item:
+    </discord-message>
+</discord-messages>
+<h2 id="jsonarrayfindindex"><a class="header" href="#jsonarrayfindindex">$jsonArrayFindIndex</a></h2>
+<p><code>$jsonArrayFindIndex</code> gets the index of the first object in a JSON array whose field equals the given value. Indexes start at <code>0</code>, so you can use the result as a key in <a href="#json"><code>$json</code></a>.</p>
+<blockquote>
+<p>Returns <code>-1</code> if no object matches, and an empty result if no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
+</blockquote>
+<h3 id="syntax-16"><a class="header" href="#syntax-16">Syntax</a></h3>
+<pre><code>$jsonArrayFindIndex[Key;...;Field;Value]
+</code></pre>
+<h4 id="parameters-14"><a class="header" href="#parameters-14">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array to search. Leave it empty if the root of the JSON is the array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal.</li>
+</ul>
+<div id="admonition-warning-4" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-4-title">
+<div class="admonition-title">
+<div id="admonition-warning-4-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-4"></a>
+</div>
+<div>
+<p>Values are compared the same way as in <a href="#jsonarrayfind"><code>$jsonArrayFind</code></a>: as text, so store Discord IDs as text too. The function returns an error if the key doesn’t exist or isn’t an array.</p>
+</div>
+</div>
+<h3 id="example-13"><a class="header" href="#example-13">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "queue": [
+        {"song": "Paranoid", "by": "MADKID"},
+        {"song": "Ping! 2", "by": "Exyl"},
+        {"song": "Tokyo", "by": "Leat'eq"}
+    \]
+}]
+Ping! 2 is at index $jsonArrayFindIndex[queue;song;Ping! 2]
+Unknown song: $jsonArrayFindIndex[queue;song;Unknown]
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        !example
+    </discord-message>
+    <discord-message author="BDFD Support" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" verified>
+        Ping! 2 is at index 1<br />Unknown song: -1
+    </discord-message>
+</discord-messages>
 <h2 id="jsonarrayappend"><a class="header" href="#jsonarrayappend">$jsonArrayAppend</a></h2>
 <p><code>$jsonArrayAppend</code> appends the value at the end of the specified JSON key.</p>
-<h3 id="syntax-12"><a class="header" href="#syntax-12">Syntax</a></h3>
+<h3 id="syntax-17"><a class="header" href="#syntax-17">Syntax</a></h3>
 <pre><code>$jsonArrayAppend[Key;...;Value]
 </code></pre>
-<h4 id="parameters-10"><a class="header" href="#parameters-10">Parameters</a></h4>
+<h4 id="parameters-15"><a class="header" href="#parameters-15">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key where the value will be appended.</li>
 <li><code>Value</code> <code>(Type: Integer, Bool, Float, String || Flag: Required)</code> : The value to append.</li>
 </ul>
-<h3 id="example-9"><a class="header" href="#example-9">Example</a></h3>
+<h3 id="example-14"><a class="header" href="#example-14">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "computer": [{
@@ -588,16 +808,57 @@ A new app was added to the `$message[1]` category!
 Current apps in the `$message[1]` category: $json[computer;0;apps;$message[1]]
 </code></pre>
 <p><img src="https://user-images.githubusercontent.com/70456337/219880948-4e641b49-6f74-4b7d-939c-c1b30a96807c.png" alt="" /></p>
+<h2 id="jsonarrayappendjson"><a class="header" href="#jsonarrayappendjson">$jsonArrayAppendJSON</a></h2>
+<p><code>$jsonArrayAppendJSON</code> appends a value at the end of the specified JSON array. Unlike <a href="#jsonarrayappend"><code>$jsonArrayAppend</code></a>, the value is read as JSON, so you can append an object, an array or any other JSON value.</p>
+<h3 id="syntax-18"><a class="header" href="#syntax-18">Syntax</a></h3>
+<pre><code>$jsonArrayAppendJSON[Key;...;JSON]
+</code></pre>
+<h4 id="parameters-16"><a class="header" href="#parameters-16">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array where the value will be appended. If the key doesn’t exist, a new array is created, and if it holds a single value, that value becomes the first item of a new array. Leave it empty to append to the root array; if no JSON was parsed yet, the root becomes a new array.</li>
+<li><code>JSON</code> <code>(Type: String || Flag: Required)</code>: The JSON value to append, for example <code>{"name": "Guest"}</code>. Text has to be in double quotes, like <code>"Guest"</code>.</li>
+</ul>
+<div id="admonition-warning-5" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-5-title">
+<div class="admonition-title">
+<div id="admonition-warning-5-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-5"></a>
+</div>
+<div>
+<p>Escape every <code>]</code> inside the JSON value as <code>\]</code>, the same way as in <a href="#jsonparse"><code>$jsonParse</code></a>.</p>
+</div>
+</div>
+<h3 id="example-15"><a class="header" href="#example-15">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "players": [{"name": "Kuba", "score": 12}\]
+}]
+$jsonArrayAppendJSON[players;{"name": "BDFD Support", "score": 30}]
+$jsonArrayAppend[players;{"name": "Guest", "score": 0}]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        !example
+    </discord-message>
+    <discord-message role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot author="BDFD Support" verified>
+        {"players":[{"name":"Kuba","score":12},{"name":"BDFD Support","score":30},"{\"name\": \"Guest\", \"score\": 0}"]}
+    </discord-message>
+</discord-messages>
+<blockquote>
+<p><code>$jsonArrayAppendJSON</code> added a real object, while <code>$jsonArrayAppend</code> added the same text as a string.</p>
+</blockquote>
 <h2 id="jsonarraypop"><a class="header" href="#jsonarraypop">$jsonArrayPop</a></h2>
 <p><code>$jsonArrayPop</code> function removes the last element of an array and returns the removed element.</p>
-<h3 id="syntax-13"><a class="header" href="#syntax-13">Syntax</a></h3>
+<h3 id="syntax-19"><a class="header" href="#syntax-19">Syntax</a></h3>
 <pre><code>$jsonArrayPop[Key;...]
 </code></pre>
-<h4 id="parameters-11"><a class="header" href="#parameters-11">Parameters</a></h4>
+<h4 id="parameters-17"><a class="header" href="#parameters-17">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>:  The key of the array from which an element will be removed.</li>
 </ul>
-<h3 id="example-10"><a class="header" href="#example-10">Example</a></h3>
+<h3 id="example-16"><a class="header" href="#example-16">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "music": ["Paranoid - MADKID", "Ping! 2 - Exyl", "Tokyo - Leat'eq"\]
@@ -611,14 +872,14 @@ Current music:
 <p><img src="https://user-images.githubusercontent.com/70456337/222919990-19229a8d-9e01-49bd-865a-7d5d8a243525.png" alt="" /></p>
 <h2 id="jsonarrayshift"><a class="header" href="#jsonarrayshift">$jsonArrayShift</a></h2>
 <p><code>$jsonArrayShift</code> function removes the first element of an array and returns the removed element.</p>
-<h3 id="syntax-14"><a class="header" href="#syntax-14">Syntax</a></h3>
+<h3 id="syntax-20"><a class="header" href="#syntax-20">Syntax</a></h3>
 <pre><code>$jsonArrayShift[Key;...]
 </code></pre>
-<h4 id="parameters-12"><a class="header" href="#parameters-12">Parameters</a></h4>
+<h4 id="parameters-18"><a class="header" href="#parameters-18">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The key of the array from which an element will be removed.</li>
 </ul>
-<h3 id="example-11"><a class="header" href="#example-11">Example</a></h3>
+<h3 id="example-17"><a class="header" href="#example-17">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "music": ["Paranoid - MADKID", "Ping! 2 - Exyl", "Tokyo - Leat'eq"\]
@@ -632,15 +893,15 @@ Current music:
 <p><img src="https://user-images.githubusercontent.com/70456337/222919976-4e9d3110-7a5f-4653-bcdd-ceaa8bfa58db.png" alt="" /></p>
 <h2 id="jsonarrayunshift"><a class="header" href="#jsonarrayunshift">$jsonArrayUnshift</a></h2>
 <p><code>$jsonArrayUnshift</code> function adds the value in the front of the array.</p>
-<h3 id="syntax-15"><a class="header" href="#syntax-15">Syntax</a></h3>
+<h3 id="syntax-21"><a class="header" href="#syntax-21">Syntax</a></h3>
 <pre><code>$jsonArrayUnshift[Key;...;Value]
 </code></pre>
-<h4 id="parameters-13"><a class="header" href="#parameters-13">Parameters</a></h4>
+<h4 id="parameters-19"><a class="header" href="#parameters-19">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key of the array to which the value will be added.</li>
 <li><code>Value</code> <code>(Type: Float, String, Bool, Integer || Flag: Required)</code>: The value to be added.</li>
 </ul>
-<h3 id="example-12"><a class="header" href="#example-12">Example</a></h3>
+<h3 id="example-18"><a class="header" href="#example-18">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "music": ["Paranoid - MADKID", "Ping! 2 - Exyl", "Tokyo - Leat'eq"\]
@@ -652,19 +913,242 @@ Music:
 &gt; $jsonJoinArray[music;, ]
 </code></pre>
 <p><img src="https://user-images.githubusercontent.com/70456337/222920006-b4547509-d0bd-49b8-b2cd-9d6510f61df1.png" alt="" /></p>
+<h2 id="jsonarrayunshiftjson"><a class="header" href="#jsonarrayunshiftjson">$jsonArrayUnshiftJSON</a></h2>
+<p><code>$jsonArrayUnshiftJSON</code> adds a value to the front of the specified JSON array. Unlike <a href="#jsonarrayunshift"><code>$jsonArrayUnshift</code></a>, the value is read as JSON, so you can add an object, an array or any other JSON value.</p>
+<h3 id="syntax-22"><a class="header" href="#syntax-22">Syntax</a></h3>
+<pre><code>$jsonArrayUnshiftJSON[Key;...;JSON]
+</code></pre>
+<h4 id="parameters-20"><a class="header" href="#parameters-20">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array to which the value will be added. If the key doesn’t exist, a new array is created; if it holds something other than an array, the function returns an error.</li>
+<li><code>JSON</code> <code>(Type: String || Flag: Required)</code>: The JSON value to add, for example <code>{"song": "Tokyo"}</code>. Text has to be in double quotes, like <code>"Tokyo"</code>.</li>
+</ul>
+<div id="admonition-warning-6" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-6-title">
+<div class="admonition-title">
+<div id="admonition-warning-6-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-6"></a>
+</div>
+<div>
+<p>Escape every <code>]</code> inside the JSON value as <code>\]</code>, the same way as in <a href="#jsonparse"><code>$jsonParse</code></a>.</p>
+</div>
+</div>
+<h3 id="example-19"><a class="header" href="#example-19">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "queue": [{"song": "Ping! 2", "by": "Exyl"}\]
+}]
+$jsonArrayUnshiftJSON[queue;{"song": "Tokyo", "by": "Leat'eq"}]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message author="BDFD Support" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa">
+        {"queue":[{"by":"Leat'eq","song":"Tokyo"},{"by":"Exyl","song":"Ping! 2"}]}
+    </discord-message>
+</discord-messages>
+<h2 id="jsonarrayupdate"><a class="header" href="#jsonarrayupdate">$jsonArrayUpdate</a></h2>
+<p><code>$jsonArrayUpdate</code> finds the first object in a JSON array whose field equals the given value, and sets one of its fields to a new value. If the object doesn’t have that field yet, it’s added.</p>
+<blockquote>
+<p>Nothing happens if no object matches or the key doesn’t exist. If the key holds something other than an array (or, with an empty key, the root isn’t an array), the function returns an error. To add the object when it’s missing, use <a href="#jsonarrayupsert"><code>$jsonArrayUpsert</code></a>.</p>
+</blockquote>
+<h3 id="syntax-23"><a class="header" href="#syntax-23">Syntax</a></h3>
+<pre><code>$jsonArrayUpdate[Key;...;Field;Value;Set field;New value]
+</code></pre>
+<h4 id="parameters-21"><a class="header" href="#parameters-21">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array. Leave it empty if the root of the JSON is the array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal. Values are compared the same way as in <a href="#jsonarrayfind"><code>$jsonArrayFind</code></a>.</li>
+<li><code>Set field</code> <code>(Type: String || Flag: Required)</code>: The field to set on the object that was found.</li>
+<li><code>New value</code> <code>(Type: String || Flag: Emptiable)</code>: The new value of the field.</li>
+</ul>
+<div id="admonition-info-1" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-1-title">
+<div class="admonition-title">
+<div id="admonition-info-1-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-info-1"></a>
+</div>
+<div>
+<p>The new value is stored as a number when it looks like one, as <code>true</code> or <code>false</code> when it’s one of those words (in any letter case), and as text otherwise. Whole numbers too long for JSON to keep exactly, like Discord IDs, are stored as text so they keep every digit. To store an object, an array, or text that looks like a number, use <a href="#jsonarrayupdatejson"><code>$jsonArrayUpdateJSON</code></a>.</p>
+</div>
+</div>
+<h3 id="example-20"><a class="header" href="#example-20">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "players": [
+        {"name": "Kuba", "score": 12},
+        {"name": "BDFD Support", "score": 30}
+    \]
+}]
+$jsonArrayUpdate[players;name;Kuba;score;$sum[$jsonArrayFind[players;name;Kuba;score];5]]
+$jsonArrayUpdate[players;name;Kuba;channel;$channelID]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message author="BDFD Support" bot role-color="#378afa" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+        {"players":[{"channel":"1009023445271707668","name":"Kuba","score":17},{"name":"BDFD Support","score":30}]}
+    </discord-message>
+</discord-messages>
+<blockquote>
+<p>The score was stored as the number <code>17</code>, while the channel ID was stored as text.</p>
+</blockquote>
+<h2 id="jsonarrayupdatejson"><a class="header" href="#jsonarrayupdatejson">$jsonArrayUpdateJSON</a></h2>
+<p><code>$jsonArrayUpdateJSON</code> finds the first object in a JSON array whose field equals the given value, and sets one of its fields to a new value. Unlike <a href="#jsonarrayupdate"><code>$jsonArrayUpdate</code></a>, the new value is read as JSON, so it can be an object, an array or any other JSON value.</p>
+<blockquote>
+<p>Nothing happens if no object matches or the key doesn’t exist. If the key holds something other than an array (or, with an empty key, the root isn’t an array), the function returns an error.</p>
+</blockquote>
+<h3 id="syntax-24"><a class="header" href="#syntax-24">Syntax</a></h3>
+<pre><code>$jsonArrayUpdateJSON[Key;...;Field;Value;Set field;JSON]
+</code></pre>
+<h4 id="parameters-22"><a class="header" href="#parameters-22">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array. Leave it empty if the root of the JSON is the array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal. Values are compared the same way as in <a href="#jsonarrayfind"><code>$jsonArrayFind</code></a>.</li>
+<li><code>Set field</code> <code>(Type: String || Flag: Required)</code>: The field to set on the object that was found.</li>
+<li><code>JSON</code> <code>(Type: String || Flag: Required)</code>: The new value of the field, read as JSON, for example <code>["early", "helper"]</code>. Text has to be in double quotes, like <code>"helper"</code>; a plain word without quotes isn’t valid JSON and returns an error.</li>
+</ul>
+<div id="admonition-warning-7" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-7-title">
+<div class="admonition-title">
+<div id="admonition-warning-7-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-7"></a>
+</div>
+<div>
+<p>Escape every <code>]</code> inside the JSON value as <code>\]</code>, the same way as in <a href="#jsonparse"><code>$jsonParse</code></a>.</p>
+</div>
+</div>
+<h3 id="example-21"><a class="header" href="#example-21">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "players": [
+        {"name": "Kuba", "score": 12},
+        {"name": "BDFD Support", "score": 30}
+    \]
+}]
+$jsonArrayUpdateJSON[players;name;Kuba;badges;["early", "helper"\]]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example
+    </discord-message>
+    <discord-message author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot verified role-color="#378afa">
+        {"players":[{"badges":["early","helper"],"name":"Kuba","score":12},{"name":"BDFD Support","score":30}]}
+    </discord-message>
+</discord-messages>
+<h2 id="jsonarrayupsert"><a class="header" href="#jsonarrayupsert">$jsonArrayUpsert</a></h2>
+<p><code>$jsonArrayUpsert</code> finds the first object in a JSON array whose field equals the given value and replaces it with a new object. If no object matches, the new object is added at the end of the array. This saves you from checking whether an entry exists before you update or add it.</p>
+<h3 id="syntax-25"><a class="header" href="#syntax-25">Syntax</a></h3>
+<pre><code>$jsonArrayUpsert[Key;...;Field;Value;JSON]
+</code></pre>
+<h4 id="parameters-23"><a class="header" href="#parameters-23">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array. If the key doesn’t exist, a new array is created; if it holds something other than an array, the function returns an error. Leave it empty to use the root array; if no JSON was parsed yet, the root becomes a new array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal. Values are compared the same way as in <a href="#jsonarrayfind"><code>$jsonArrayFind</code></a>.</li>
+<li><code>JSON</code> <code>(Type: String || Flag: Required)</code>: The object to store, for example <code>{"name": "Guest", "score": 0}</code>.</li>
+</ul>
+<div id="admonition-warning-8" class="admonition admonish-warning" role="note" aria-labelledby="admonition-warning-8-title">
+<div class="admonition-title">
+<div id="admonition-warning-8-title">
+<p>Warning</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-warning-8"></a>
+</div>
+<div>
+<p>The JSON has to be an object that has <code>Field</code> set to <code>Value</code>, so it can be found again the next time. Otherwise the function returns an error. Escape every <code>]</code> inside it as <code>\]</code>, the same way as in <a href="#jsonparse"><code>$jsonParse</code></a>.</p>
+</div>
+</div>
+<div id="admonition-info-2" class="admonition admonish-info" role="note" aria-labelledby="admonition-info-2-title">
+<div class="admonition-title">
+<div id="admonition-info-2-title">
+<p>Info</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-info-2"></a>
+</div>
+<div>
+<p>The old object is replaced as a whole, so fields missing from the new object are removed. To change one field and keep the rest, use <a href="#jsonarrayupdate"><code>$jsonArrayUpdate</code></a>.</p>
+</div>
+</div>
+<h3 id="example-22"><a class="header" href="#example-22">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "players": [
+        {"name": "Kuba", "score": 12}
+    \]
+}]
+$jsonArrayUpsert[players;name;Kuba;{"name": "Kuba", "score": 20}]
+$jsonArrayUpsert[players;name;Guest;{"name": "Guest", "score": 0}]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        !example
+    </discord-message>
+    <discord-message role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified author="BDFD Support" bot>
+        {"players":[{"name":"Kuba","score":20},{"name":"Guest","score":0}]}
+    </discord-message>
+</discord-messages>
+<blockquote>
+<p><code>Kuba</code> already existed, so their object was replaced. <code>Guest</code> didn’t, so a new object was added.</p>
+</blockquote>
+<h2 id="jsonarrayremove"><a class="header" href="#jsonarrayremove">$jsonArrayRemove</a></h2>
+<p><code>$jsonArrayRemove</code> removes the first object in a JSON array whose field equals the given value.</p>
+<blockquote>
+<p>Nothing happens if no object matches or the key doesn’t exist. If the key holds something other than an array (or, with an empty key, the root isn’t an array), the function returns an error. Only the first matching object is removed.</p>
+</blockquote>
+<h3 id="syntax-26"><a class="header" href="#syntax-26">Syntax</a></h3>
+<pre><code>$jsonArrayRemove[Key;...;Field;Value]
+</code></pre>
+<h4 id="parameters-24"><a class="header" href="#parameters-24">Parameters</a></h4>
+<ul>
+<li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The JSON key of the array. Leave it empty if the root of the JSON is the array.</li>
+<li><code>Field</code> <code>(Type: String || Flag: Required)</code>: The field of each object to compare, for example <code>id</code>.</li>
+<li><code>Value</code> <code>(Type: String || Flag: Emptiable)</code>: The value the field has to equal. Values are compared the same way as in <a href="#jsonarrayfind"><code>$jsonArrayFind</code></a>.</li>
+</ul>
+<h3 id="example-23"><a class="header" href="#example-23">Example</a></h3>
+<pre><code>$nomention
+$jsonParse[{
+    "queue": [
+        {"song": "Paranoid", "by": "MADKID"},
+        {"song": "Ping! 2", "by": "Exyl"},
+        {"song": "Tokyo", "by": "Leat'eq"}
+    \]
+}]
+$jsonArrayRemove[queue;song;Ping! 2]
+$jsonStringify
+</code></pre>
+<discord-messages>
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
+        !example
+    </discord-message>
+    <discord-message verified author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" bot>
+        {"queue":[{"by":"MADKID","song":"Paranoid"},{"by":"Leat'eq","song":"Tokyo"}]}
+    </discord-message>
+</discord-messages>
 <h2 id="jsonarraysort"><a class="header" href="#jsonarraysort">$jsonArraySort</a></h2>
 <p><code>$jsonArraySort</code> sorts a specific JSON array in ascending order.</p>
 <blockquote>
 <p>The function sorts the elements in the order of integers from lowest to highest, and then strings based on their ASCII/Unicode values.</p>
 </blockquote>
-<h3 id="syntax-16"><a class="header" href="#syntax-16">Syntax</a></h3>
+<h3 id="syntax-27"><a class="header" href="#syntax-27">Syntax</a></h3>
 <pre><code>$jsonArraySort[Key;...]
 </code></pre>
-<h4 id="parameters-14"><a class="header" href="#parameters-14">Parameters</a></h4>
+<h4 id="parameters-25"><a class="header" href="#parameters-25">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The key of the JSON array to be sorted.</li>
 </ul>
-<h3 id="example-13"><a class="header" href="#example-13">Example</a></h3>
+<h3 id="example-24"><a class="header" href="#example-24">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
   "data": ["Oranges", "banana", 10, "apple", "Apples", 2, 30\]
@@ -678,14 +1162,14 @@ After sorting:
 <p><img src="https://github.com/caramellya-mei/bdfd-wiki/assets/115384748/f2dbdac1-31bb-4c60-ba93-cf7239829e09" alt="" /></p>
 <h2 id="jsonarrayreverse"><a class="header" href="#jsonarrayreverse">$jsonArrayReverse</a></h2>
 <p><code>$jsonArrayReverse</code> reverses the order of a specific JSON array.</p>
-<h3 id="syntax-17"><a class="header" href="#syntax-17">Syntax</a></h3>
+<h3 id="syntax-28"><a class="header" href="#syntax-28">Syntax</a></h3>
 <pre><code>$jsonArrayReverse[key;...]
 </code></pre>
-<h4 id="parameters-15"><a class="header" href="#parameters-15">Parameters</a></h4>
+<h4 id="parameters-26"><a class="header" href="#parameters-26">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Emptiable)</code>: The key of the JSON array to be reversed.</li>
 </ul>
-<h3 id="example-14"><a class="header" href="#example-14">Example</a></h3>
+<h3 id="example-25"><a class="header" href="#example-25">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
   "fruits": ["apple", "orange", "banana", "grape"\]
@@ -702,15 +1186,15 @@ After reversing:
 <blockquote>
 <p>The <code>$jsonJoinArray</code> function will return an empty string if the value is null, the key doesn’t exist, no <a href="#jsonparse"><code>$jsonParse</code></a> or <a href="#jsonset"><code>$jsonSet</code></a> function was executed, or <a href="#jsonclear"><code>$jsonClear</code></a> was executed.</p>
 </blockquote>
-<h3 id="syntax-18"><a class="header" href="#syntax-18">Syntax</a></h3>
+<h3 id="syntax-29"><a class="header" href="#syntax-29">Syntax</a></h3>
 <pre><code>$jsonJoinArray[Key;...;Separator]
 </code></pre>
-<h4 id="parameters-16"><a class="header" href="#parameters-16">Parameters</a></h4>
+<h4 id="parameters-27"><a class="header" href="#parameters-27">Parameters</a></h4>
 <ul>
 <li><code>Key</code> <code>(Type: String || Flag: Required)</code>: The JSON key to an array which will be retrieved.</li>
 <li><code>Separator</code> <code>(Type: String || Flag: Required)</code>: The separator which will separate the JSON keys.</li>
 </ul>
-<h3 id="example-15"><a class="header" href="#example-15">Example</a></h3>
+<h3 id="example-26"><a class="header" href="#example-26">Example</a></h3>
 <pre><code>$nomention
 $jsonParse[{
     "music": ["Paranoid - MADKID", "Ping! 2 - Exyl", "Tokyo - Leat'eq"\]

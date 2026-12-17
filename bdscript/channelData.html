@@ -1,0 +1,435 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js bdfd">
+
+<head>
+    <!-- Book generated using mdBook -->
+    <meta charset="UTF-8">
+    <title>$channelData - Bot Designer For Discord - Wiki</title>
+
+
+
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <meta name="description" content="The official documentation of BDFD. It covers guides, examples related to BDScript, BDJS and as well features too.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="theme-color" content="#633fb3">
+    <meta name="og:image" content="https://app.botdesignerdiscord.com/icons/Icon-512.png">
+    <meta name="format-detection" content="telephone=no"/>
+
+    <!-- Apply user settings early to prevent layout shift -->
+    <script>
+        (function() {
+            try {
+                var data = JSON.parse(localStorage.getItem("json"));
+                if (data) {
+                    var style = document.documentElement.style;
+                    if (data["text-font"]) style.fontFamily = data["text-font"];
+                    if (data["text-size"]) style.fontSize = data["text-size"];
+                    if (data["text-hg"]) style.textShadow = data["text-hg"];
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" type="image/png" href="../favicon.png">
+
+    <link rel="stylesheet" href="../theme/css/variables.css">
+    <link rel="stylesheet" href="../theme/css/general.css">
+    <link rel="stylesheet" href="../theme/css/chrome.css">
+    <link rel="stylesheet" href="../theme/css/print.css" media="print">
+
+    <!-- Discord Components -->
+    <script type="module"
+            src="../assets/vendor/discord-components/skyra-discord-components-core.js"></script>
+
+    <!-- Fonts - preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&family=Source+Code+Pro:wght@500&family=Montserrat&display=swap">
+
+    <!-- Highlight.js Stylesheets -->
+    <link rel="stylesheet" href="../highlight.css">
+    <link rel="stylesheet" href="../tomorrow-night.css">
+    <link rel="stylesheet" href="../ayu-highlight.css">
+
+    <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href=".././src/theme/mdbook-admonish.css">
+
+    <!-- Basic analytics setup -->
+    <script defer src="https://analytics.nilpointer.software/script.js" data-website-id="2a3354b3-c97b-4538-a9a3-cee0f91af3f3"></script>
+</head>
+
+<body>
+<!-- Provide site root to javascript -->
+<script>
+    var path_to_root = "../";
+    var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "bdfd" : "bdfd";
+</script>
+<!-- Start loading toc.js asap -->
+<script src="../toc.js"></script>
+
+<!-- Work around some values being stored in localStorage wrapped in quotes -->
+<script>
+    try {
+        var theme = localStorage.getItem('mdbook-theme');
+        var sidebar = localStorage.getItem('mdbook-sidebar');
+
+        if (theme.startsWith('"') && theme.endsWith('"')) {
+            localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+        }
+
+        if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+            localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+        }
+    } catch (e) {
+    }
+</script>
+
+<!-- Set the theme before any content is loaded, prevents flash -->
+<script>
+    var theme;
+    try {
+        theme = localStorage.getItem('mdbook-theme');
+    } catch (e) {
+    }
+    if (theme === null || theme === undefined) {
+        theme = default_theme;
+    }
+    const html = document.documentElement;
+    html.classList.remove('bdfd')
+    html.classList.add(theme);
+    html.classList.add("js");
+</script>
+
+<input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+<!-- Hide / unhide sidebar before it is displayed -->
+<script>
+    var sidebar = null;
+    var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+    if (document.body.clientWidth >= 1080) {
+        try {
+            sidebar = localStorage.getItem('mdbook-sidebar');
+        } catch (e) {
+        }
+        sidebar = sidebar || 'visible';
+    } else {
+        sidebar = 'hidden';
+    }
+    sidebar_toggle.checked = sidebar === 'visible';
+    html.classList.remove('sidebar-visible');
+    html.classList.add("sidebar-" + sidebar);
+</script>
+
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+    <!-- populated by js -->
+    <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+    <noscript>
+        <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+    </noscript>
+    <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+        <div class="sidebar-resize-indicator"></div>
+    </div>
+</nav>
+
+<div id="menu-bar" class="menu-bar">
+    <div id="menu-bar-sticky-container">
+        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor"
+               title="Toggle Table of Contents" aria-label="Toggle Table of Contents"
+               aria-controls="sidebar">
+            <i class="fa fa-bars"></i>
+        </label>
+
+        <a href="../index.html" class="navbar-brand">
+            <img class="navbar-brand-icon" src="../assets/logo192.png" alt="BDFD Wiki Logo">
+            <span class="navbar-brand-text">BDFD Wiki</span>
+        </a>
+
+        <div class="menu-buttons">
+            <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)"
+                    aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S"
+                    aria-controls="searchbar">
+                <i class="fa fa-search"></i>
+            </button>
+        </div>
+
+        <h1 class="menu-title">Bot Designer For Discord</h1>
+    </div>
+</div>
+
+<div class="navbar-spacer"></div>
+
+<div id="page-wrapper" class="page-wrapper">
+    <div class="page">
+
+            <div id="search-wrapper" class="hidden">
+                <form id="searchbar-outer" class="searchbar-outer">
+                    <input type="search" name="search" id="searchbar" name="searchbar" placeholder="Search documentation..."
+                           aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    <div class="search-hint">Press <kbd>ESC</kbd> or click outside to close</div>
+                </form>
+                <div id="searchresults-outer" class="searchresults-outer hidden">
+                    <div id="searchresults-header" class="searchresults-header"></div>
+                    <ul id="searchresults">
+                    </ul>
+                </div>
+            </div>
+
+        <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+        <script>
+            document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+            document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+            Array.from(document.querySelectorAll('#sidebar a')).forEach(function (link) {
+                link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+            });
+        </script>
+
+        <div id="content" class="content">
+            <main>
+                <nav class="breadcrumb">
+                    <script src="../theme/breadcrumbs.js"></script>
+                </nav>
+
+                <a href="https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/src/bdscript/channelData.md" class="editPage">
+                    <i class='fa fa-edit' id="editPageIcon"></i>
+                </a>
+
+                <h1 id="channeldata"><a class="header" href="#channeldata">$channelData</a></h1>
+<p>Returns one property of a channel, thread, forum or forum post, such as its name, slowmode, bitrate or applied tags.</p>
+<h2 id="syntax"><a class="header" href="#syntax">Syntax</a></h2>
+<pre><code>$channelData[Channel ID;Property;(Separator)]
+</code></pre>
+<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<ul>
+<li><code>Channel ID</code> <code>(Type: Snowflake || Flag: Emptiable)</code>: The channel or thread to read. Leave it empty to use the current channel.</li>
+<li><code>Property</code> <code>(Type: Enum || Flag: Required)</code>: The property to return. See the tables below.</li>
+<li><code>Separator</code> <code>(Type: String || Flag: Optional)</code>: The text put between the items of properties that return a list. Defaults to <code>, </code> (a comma and a space).</li>
+</ul>
+<blockquote>
+<p><a href="https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-">How do I find channel IDs? (click-me)</a></p>
+</blockquote>
+<h3 id="properties"><a class="header" href="#properties">Properties</a></h3>
+<p>Property names aren’t case-sensitive. Timestamps are Unix timestamps in seconds, which you can show with <code>&lt;t:timestamp:R&gt;</code>.</p>
+<p><strong>Any channel</strong></p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>The channel’s name.</td></tr>
+<tr><td><code>type</code></td><td><code>text</code>, <code>voice</code>, <code>category</code>, <code>announcement</code>, <code>stage</code>, <code>forum</code>, <code>media</code>, <code>directory</code>, <code>publicThread</code>, <code>privateThread</code> or <code>announcementThread</code>.</td></tr>
+<tr><td><code>topic</code></td><td>The channel’s topic. For a forum, its post guidelines.</td></tr>
+<tr><td><code>position</code></td><td>The channel’s position in the channel list.</td></tr>
+<tr><td><code>parentID</code></td><td>The ID of the category the channel is in. For a thread or forum post, the ID of its channel.</td></tr>
+<tr><td><code>guildID</code></td><td>The ID of the server the channel is in.</td></tr>
+<tr><td><code>nsfw</code></td><td><code>true</code> if the channel is age-restricted, otherwise <code>false</code>.</td></tr>
+<tr><td><code>slowmode</code></td><td>The slowmode in seconds. <code>0</code> means no slowmode.</td></tr>
+<tr><td><code>flags</code></td><td>The channel’s flags as a number.</td></tr>
+<tr><td><code>lastMessageID</code></td><td>The ID of the last message sent in the channel.</td></tr>
+<tr><td><code>lastPinTimestamp</code></td><td>When a message was last pinned in the channel. Empty if nothing was pinned.</td></tr>
+<tr><td><code>permissionOverwrites</code></td><td>The IDs of the roles and users that have a permission overwrite in the channel, joined with the separator.</td></tr>
+<tr><td><code>spoiler</code></td><td><code>true</code> if the channel is a spoiler channel, where members confirm before they see its content, otherwise <code>false</code>.</td></tr>
+</tbody></table>
+</div>
+<p><strong>Voice and stage channels</strong> (empty for other channels)</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>bitrate</code></td><td>The bitrate in kbps.</td></tr>
+<tr><td><code>userLimit</code></td><td>The user limit. <code>0</code> means no limit.</td></tr>
+<tr><td><code>rtcRegion</code></td><td>The voice region, or <code>auto</code> when Discord picks it.</td></tr>
+<tr><td><code>videoQuality</code></td><td><code>auto</code> or <code>full</code>.</td></tr>
+</tbody></table>
+</div>
+<p><strong>Channels that hold threads</strong> (empty when not set)</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>defaultAutoArchive</code></td><td>After how many minutes of inactivity new threads are archived.</td></tr>
+<tr><td><code>defaultThreadSlowmode</code></td><td>The slowmode in seconds that new threads start with.</td></tr>
+<tr><td><code>defaultReaction</code></td><td>The emoji shown on new forum posts.</td></tr>
+<tr><td><code>defaultSortOrder</code></td><td>How a forum sorts its posts: <code>latestActivity</code> or <code>creationDate</code>.</td></tr>
+</tbody></table>
+</div>
+<p><strong>Forum and media channels</strong> (<code>requireTag</code> returns <code>false</code> for other channels, the rest return an error)</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>defaultLayout</code></td><td><code>list</code>, <code>gallery</code> or <code>notSet</code>.</td></tr>
+<tr><td><code>availableTags</code></td><td>The names of the tags that posts can use, joined with the separator.</td></tr>
+<tr><td><code>availableTagIDs</code></td><td>The IDs of those tags, joined with the separator.</td></tr>
+<tr><td><code>requireTag</code></td><td><code>true</code> if every post needs a tag, otherwise <code>false</code>.</td></tr>
+</tbody></table>
+</div>
+<p><strong>Threads and forum posts</strong> (<code>ownerID</code> returns nothing and <code>pinned</code> returns <code>false</code> for other channels, the rest return an error)</p>
+<div class="table-wrapper"><table><thead><tr><th>Property</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>ownerID</code></td><td>The ID of the user who started the thread.</td></tr>
+<tr><td><code>appliedTags</code></td><td>The names of the tags on the forum post, joined with the separator.</td></tr>
+<tr><td><code>appliedTagIDs</code></td><td>The IDs of those tags, joined with the separator.</td></tr>
+<tr><td><code>messageCount</code></td><td>The number of messages in the thread, without the starter message and deleted messages.</td></tr>
+<tr><td><code>totalMessagesSent</code></td><td>The number of messages ever sent in the thread, including deleted ones.</td></tr>
+<tr><td><code>memberCount</code></td><td>The number of members in the thread. Discord stops counting at 50.</td></tr>
+<tr><td><code>archived</code></td><td><code>true</code> if the thread is archived, otherwise <code>false</code>.</td></tr>
+<tr><td><code>locked</code></td><td><code>true</code> if the thread is locked, otherwise <code>false</code>.</td></tr>
+<tr><td><code>invitable</code></td><td>For private threads, <code>true</code> if members who aren’t moderators can add others. Always <code>true</code> for public threads.</td></tr>
+<tr><td><code>autoArchiveDuration</code></td><td>After how many minutes of inactivity the thread is archived.</td></tr>
+<tr><td><code>archiveTimestamp</code></td><td>When the thread was last archived or unarchived.</td></tr>
+<tr><td><code>createdTimestamp</code></td><td>When the thread was created. Empty for threads created before 2022.</td></tr>
+<tr><td><code>pinned</code></td><td><code>true</code> if the forum post is pinned, otherwise <code>false</code>.</td></tr>
+</tbody></table>
+</div><div id="admonition-its-important" class="admonition admonish-failure" role="note" aria-labelledby="admonition-its-important-title">
+<div class="admonition-title">
+<div id="admonition-its-important-title">
+<p>It’s important!</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-its-important"></a>
+</div>
+<div>
+<ul>
+<li>An ID that isn’t a channel returns an error:
+<code>Could not find the channel!</code></li>
+<li>The bot must be able to view the channel. Otherwise it returns an error:
+<code>Could not fetch the channel! Make sure the bot can view it</code></li>
+<li>A thread-only or forum-only property used on another channel returns an error, for example:
+<code>messageCount is only available for threads and forum posts</code></li>
+</ul>
+</div>
+</div>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<pre><code>$nomention
+Name: $channelData[$mentionedChannels[1];name]
+Type: $channelData[$mentionedChannels[1];type]
+Topic: $channelData[$mentionedChannels[1];topic]
+Slowmode: $channelData[$mentionedChannels[1];slowmode] seconds
+NSFW: $channelData[$mentionedChannels[1];nsfw]
+</code></pre>
+<discord-messages>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+        !example <discord-mention type="channel">general</discord-mention>
+    </discord-message>
+    <discord-message author="BDFD Support" verified role-color="#378afa" bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+        Name: general<br />Type: text<br />Topic: Talk about anything here<br />Slowmode: 5 seconds<br />NSFW: false
+    </discord-message>
+</discord-messages>
+<h3 id="threads"><a class="header" href="#threads">Threads</a></h3>
+<pre><code>$nomention
+Started by: &lt;@$channelData[$mentionedChannels[1];ownerID]&gt;
+Parent channel: &lt;#$channelData[$mentionedChannels[1];parentID]&gt;
+Archived: $channelData[$mentionedChannels[1];archived]
+Archives after: $channelData[$mentionedChannels[1];autoArchiveDuration] minutes of inactivity
+Created: &lt;t:$channelData[$mentionedChannels[1];createdTimestamp]:R&gt;
+</code></pre>
+<discord-messages>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+        !example <discord-mention type="channel">help-thread</discord-mention>
+    </discord-message>
+    <discord-message bot verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" role-color="#378afa">
+        Started by: <discord-mention>Kuba</discord-mention><br />Parent channel: <discord-mention type="channel">general</discord-mention><br />Archived: false<br />Archives after: 1440 minutes of inactivity<br />Created: <div class="discord-time-mark">a few seconds ago</div>
+    </discord-message>
+</discord-messages>
+<h3 id="voice-channels"><a class="header" href="#voice-channels">Voice Channels</a></h3>
+<pre><code>$nomention
+Bitrate: $channelData[$mentionedChannels[1];bitrate] kbps
+User limit: $channelData[$mentionedChannels[1];userLimit]
+Region: $channelData[$mentionedChannels[1];rtcRegion]
+Video quality: $channelData[$mentionedChannels[1];videoQuality]
+</code></pre>
+<discord-messages>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+        !example <discord-mention type="channel">Lounge</discord-mention>
+    </discord-message>
+    <discord-message bot role-color="#378afa" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support">
+        Bitrate: 64 kbps<br />User limit: 5<br />Region: auto<br />Video quality: auto
+    </discord-message>
+</discord-messages>
+<h3 id="forums"><a class="header" href="#forums">Forums</a></h3>
+<pre><code>$nomention
+Tags: $channelData[$mentionedChannels[1];availableTags]
+Tag required: $channelData[$mentionedChannels[1];requireTag]
+Layout: $channelData[$mentionedChannels[1];defaultLayout]
+Sort order: $channelData[$mentionedChannels[1];defaultSortOrder]
+Reaction: $channelData[$mentionedChannels[1];defaultReaction]
+</code></pre>
+<discord-messages>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        !example <discord-mention type="channel">feedback</discord-mention>
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" author="BDFD Support" verified bot>
+        Tags: Bug, Suggestion, Question<br />Tag required: false<br />Layout: gallery<br />Sort order: creationDate<br />Reaction: 👍
+    </discord-message>
+</discord-messages>
+<div id="admonition-what-is-this" class="admonition admonish-question" role="note" aria-labelledby="admonition-what-is-this-title">
+<div class="admonition-title">
+<div id="admonition-what-is-this-title">
+<p>What is this?</p>
+</div>
+<a class="admonition-anchor-link" href="#admonition-what-is-this"></a>
+</div>
+<div>
+<p>How <a href="./mentionedChannels.html"><code>$mentionedChannels[]</code></a> works?</p>
+</div>
+</div>
+<h2 id="related-functions"><a class="header" href="#related-functions">Related Functions</a></h2>
+<ul>
+<li><a href="./channelName.html"><code>$channelName[]</code></a></li>
+<li><a href="./channelTopicComplex.html"><code>$channelTopic[]</code></a></li>
+<li><a href="./channelType.html"><code>$channelType[]</code></a></li>
+<li><a href="./channelPerms.html"><code>$channelPerms[]</code></a></li>
+</ul>
+
+            </main>
+
+            <nav class="nav-wrapper" aria-label="Page navigation">
+                <!-- Mobile navigation buttons -->
+                    <a rel="prev" href="../bdscript/channelCount.html" class="mobile-nav-chapters previous"
+                       title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next" href="../bdscript/channelExists.html" class="mobile-nav-chapters next"
+                       title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+
+                <div style="clear: both"></div>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="nav-wide-wrapper" aria-label="Page navigation">
+        <a href="../bdscript/channelCount.html" class="nav-chapters previous" title="Previous chapter"
+           aria-label="Previous chapter" aria-keyshortcuts="Left">
+            <a href="../bdscript/channelCount.html" class="nav-chapters previous" title="Previous page"
+               aria-label="Previous page" aria-keyshortcuts="Left">
+                <i class="fa fa-angle-left"></i>
+            </a>
+
+            <a href="../bdscript/channelExists.html" class="nav-chapters next" title="Next chapter"
+               aria-label="Next chapter" aria-keyshortcuts="Right">
+                <a href="../bdscript/channelExists.html" class="nav-chapters next" title="Next page"
+                   aria-label="Next page" aria-keyshortcuts="Right">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+            </a>
+    </a>
+    </nav>
+
+</div>
+
+
+
+    <script>
+        window.playground_copyable = true;
+    </script>
+
+    <script src="../elasticlunr.min.js" charset="utf-8"></script>
+    <script src="../mark.min.js" charset="utf-8"></script>
+    <script src="../theme/searcher.js" charset="utf-8"></script>
+
+<script src="../clipboard.min.js" charset="utf-8"></script>
+<script src="../highlight.js" charset="utf-8"></script>
+<script src="../book.js" charset="utf-8"></script>
+<script src="../theme/playground.js"></script>
+
+<!-- Custom JS scripts -->
+
+
+<script src="../theme/settings/code-hg.js" defer></script>
+
+<!-- Override some theme attributes with the custom settings -->
+<script src="../theme/settings/apply-settings.js"></script>
+</body>
+
+</html>
