@@ -234,13 +234,13 @@ $roleName[$message] now fades from orange to purple.
     <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
         !example 1582901064129192118
     </discord-message>
-    <discord-message verified author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa">
+    <discord-message verified bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" author="BDFD Support">
         Gradient Test now fades from orange to purple.
     </discord-message>
 </discord-messages>
 <p>In a server without Enhanced Role Styles, the same code returns this error instead:</p>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example 1582901064129192118
     </discord-message>
     <discord-message role-color="#378afa" bot author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified>
@@ -258,10 +258,10 @@ $roleGradient[$message;#3498DB]
 Colors: $roleData[$message;colors]
 </code></pre>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
         !example 1582901064129192118
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" bot author="BDFD Support" verified>
+    <discord-message bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" verified author="BDFD Support">
         Colors: 3498DB
     </discord-message>
 </discord-messages>

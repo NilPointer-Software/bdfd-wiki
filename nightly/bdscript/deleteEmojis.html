@@ -223,19 +223,19 @@ $deleteEmojis[;$message[1];$message[2]]
 Deleted the emojis `$message[1]` and `$message[2]`.
 </code></pre>
 <discord-messages>
-    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+    <discord-message author="Kuba" role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example old_logo old_banner
     </discord-message>
-    <discord-message bot role-color="#378afa" author="BDFD Support" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message author="BDFD Support" role-color="#378afa" verified bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         Deleted the emojis <code>old_logo</code> and <code>old_banner</code>.
     </discord-message>
 </discord-messages>
 <p>When one of the emojis doesn’t exist, the function returns an error and none of the emojis are deleted:</p>
 <discord-messages>
-    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
         !example old_logo missing_emoji
     </discord-message>
-    <discord-message role-color="#378afa" verified author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot>
+    <discord-message verified role-color="#378afa" bot author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         ❌ Function <code>$deleteEmojis</code> at <code>2:39</code> returned an error: Emoji 'missing_emoji' not found in the server!
     </discord-message>
 </discord-messages>

@@ -240,8 +240,8 @@ Voted for $pollResult[;$var[poll];1;text]: &lt;@$var[voters]&gt;
 $endif
 </code></pre>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" verified bot role-color="#378afa">
-        <discord-embed embed-title="Pizza or pasta?" slot="embeds">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" author="BDFD Support" verified bot>
+        <discord-embed slot="embeds" embed-title="Pizza or pasta?">
             <discord-embed-description slot="description">
                 <i>Select one answer</i><br />🍕 Pizza<br />🍝 Pasta
             </discord-embed-description>
@@ -250,19 +250,19 @@ $endif
             </discord-embed-footer>
         </discord-embed>
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
-        <discord-reply bot slot="reply" author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+        <discord-reply slot="reply" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot>
             Pizza or pasta?
         </discord-reply>
         !example
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" verified role-color="#378afa" author="BDFD Support" bot>
+    <discord-message verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot author="BDFD Support" role-color="#378afa">
         Nobody voted for Pizza yet.
     </discord-message>
 </discord-messages>
 <p>With votes, the reply mentions everyone who voted for the first answer, for example:</p>
 <discord-messages>
-    <discord-message verified bot role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" bot author="BDFD Support" verified>
         Voted for Pizza: <discord-mention>Kuba</discord-mention>, <discord-mention>Spen</discord-mention>
     </discord-message>
 </discord-messages>
