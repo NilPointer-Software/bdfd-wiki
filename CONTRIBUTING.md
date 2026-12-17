@@ -12,8 +12,12 @@ Hey! 👋 Thanks for checking out. If you would like to contribute to this repos
 > - **Mix JavaScript/HTML code changes with wiki content changes.** These must be submitted as separate pull requests. Code changes go in one PR, documentation/wiki content changes go in another.
 > - **Contain an excessive number of changes (e.g., 100+ file modifications).** Large pull requests are impossible to review properly and will not be accepted. Break your contributions into smaller, focused pull requests that can be reviewed individually.
 > - **Add interactive tools or complex JavaScript applications.** This wiki is for **documentation only**, not a platform for hosting interactive tools. Such tools become a maintenance burden over time. If you have created a useful community tool, we can link to it from the community tools page instead of embedding it in the wiki.
+> - **Have a missing, vague or low-effort description.** Descriptions like _"Added cool stuff"_, _"Updates"_ or _"Fixes"_ are not acceptable. Every pull request must explain **what** was changed and **why**. See [Pull Request Descriptions](#pull-request-descriptions).
+> - **Change things without a reason.** Every change must solve a real problem: a bug, wrong or missing information, or something that confuses readers. Redesigns, restyling and rewrites done just for the sake of changing things will not be accepted. They create work for reviewers and risk introducing new bugs.
 >
 > This policy exists to ensure quality reviews and maintain the integrity of the wiki. No exceptions.
+>
+> **Pull requests that do not follow these rules can and will be closed without explanation.**
 
 General guidelines to keep in mind when contributing :
 
@@ -24,6 +28,36 @@ General guidelines to keep in mind when contributing :
 -   Do not make huge pull requests. Keep them small.
 -   Fact-check/verify information included in the pull request.
 -   Make sure to follow [Proper Wiki Structure](#proper-wiki-structure).
+-   Describe what you changed and why in every pull request. See [Pull Request Descriptions](#pull-request-descriptions).
+
+## Pull Request Descriptions
+
+Reviewers are volunteers. A pull request they have to reverse-engineer from the diff takes up their time, and it will be closed. Your description must include:
+
+-   **What** — A short list of every change the pull request makes.
+-   **Why** — The reason for each change: what was wrong, missing or confusing before, and how this fixes it. Link related issues if there are any. If you can't name a problem a change solves, leave that change out.
+-   **How to verify** — For visual or code changes, add screenshots (before/after) or steps to check the result. Test your changes before submitting.
+
+Prefer keeping unrelated changes in separate pull requests, as smaller pull requests are reviewed and merged faster.
+
+A [pull request template](.github/pull_request_template.md) is filled in automatically when you open a pull request. Complete every section.
+
+> **Note** : Pull requests that do not follow these requirements can and will be closed without explanation.
+
+Example:
+
+```diff
+- Added cool stuff
++ Fixes the `$getVar` page showing the wrong argument order.
++
++ What:
++ - Swapped the order of `name` and `user ID` in the syntax block and table.
++ - Updated the example to match.
++
++ Why:
++ - The page listed `$getVar[userID;name]`, but BDFD expects `$getVar[name;userID]`.
++   Users following the wiki got errors (reported in #1234).
+```
 
 ## FAQs
 
