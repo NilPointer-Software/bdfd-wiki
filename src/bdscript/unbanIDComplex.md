@@ -1,13 +1,14 @@
 # $unbanID[]
-Unbans a user by using their ID.
+Unbans a user by using their ID. You can optionally provide a reason that will be shown in the audit log.
 
 ## Syntax
 ```
-$unbanID[User ID]
+$unbanID[User ID;(Reason)]
 ```
 
 ### Parameters
 - `User ID` `(Type: Snowflake || Flag: Required)`: The ID of the user to unban.
+- `Reason` `(Type: String || Flag: Optional, Emptiable)`: The reason shown in the audit log.
 
 ### Permissions
 Required permissions that the bot must have for this function to work properly :

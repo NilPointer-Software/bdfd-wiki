@@ -61,6 +61,7 @@
     - [Component]()
         - [$addActionRow](./bdscript/addActionRow.md)
         - [$addButton](./bdscript/addButton.md)
+        - [$addButtonCV2](./bdscript/addButtonCV2.md)
         - [$addCheckbox](./bdscript/addCheckbox.md)
         - [$addCheckboxGroup](./bdscript/addCheckboxGroup.md)
         - [$addCheckboxGroupOption](./bdscript/addCheckboxGroupOption.md)

@@ -8,7 +8,7 @@ $userBadges[User ID;(Separator)]
 
 ### Parameters
 - `User ID` `(Type: Snowflake || Flag: Required)`: The user to get the badges from.
-- `Separator` `(Type: String || Flag: Optional)`: Will be used to separate each badge.
+- `Separator` `(Type: String || Flag: Optional)`: The separator used between badges. It can be omitted or left empty.
 
 #### Supported Outputs
 

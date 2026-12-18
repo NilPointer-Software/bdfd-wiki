@@ -3,17 +3,29 @@ Gets data from the provided message.
 
 ## Syntax
 ```
-$getMessage[Channel ID;Message ID;(Property)]
+$getMessage[Channel ID;Message ID;(Type)]
 ```
 
 ### Parameters
 - `Channel ID` `(Type: Snowflake || Flag: Required)`: The channel that this message belongs to.
 - `Message ID` `(Type: Snowflake || Flag: Required)`: The message to get the data from.
-- `Property` `(Type: Enum || Flag: Optional)`: The message data to get. The default is `content`. Message properties:
+- `Type` `(Type: Enum || Flag: Optional)`: The message property to return. The default is `content`. Available message properties:
   - `content` - The content of this message.
   - `authorID` - The ID of the message author.
   - `username` - The username of the message author.
   - `avatar` - The avatar of the message author.
+  - `timestamp` - The time when this message was sent.
+  - `editedTimestamp` - The time when this message was last edited.
+  - `type` - The message type.
+  - `flags` - The message flags.
+  - `pinned` - Whether this message is pinned.
+  - `referenceID` - The ID of the message this message references.
+  - `threadID` - The ID of the thread associated with this message.
+  - `webhookID` - The ID of the webhook that sent this message.
+  - `attachmentCount` - The number of attachments on this message.
+  - `embedCount` - The number of embeds on this message.
+  - `stickerIDs` - The IDs of the stickers on this message.
+  - `isForwarded` - Whether this message was forwarded.
 
 ## Example
 ```

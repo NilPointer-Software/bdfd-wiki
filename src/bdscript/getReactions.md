@@ -3,7 +3,7 @@ Returns a list of users who reacted to a message.
 
 ## Syntax
 ```
-$getReactions[Channel ID;Message ID;Separator;Emoji]
+$getReactions[Channel ID;Message ID;Separator;Emoji;(Type)]
 ```
 
 ### Parameters
@@ -11,6 +11,7 @@ $getReactions[Channel ID;Message ID;Separator;Emoji]
 - `Message ID` `(Type: Snowflake || Flag: Required)`: The message to get the user-reactions from.
 - `Separator` `(Type: String || Flag: Required)`: The separator between each user.
 - `Emoji` `(Type: Emoji || Flag: Required)`: The emoji to get the user's reactions for.
+- `Type` `(Type: Enum || Flag: Optional)`: The reaction type. Use `normal` for regular reactions or `burst` for super reactions. Defaults to `normal`.
 
 ## Example
 ```
