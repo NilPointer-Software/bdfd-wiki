@@ -41,13 +41,6 @@ $httpPatch[URL;(Body)]
 $httpAddHeader[Header name;Header value]
 ```
 
-### Response Headers
-- `$httpGetHeader` retrieves a header from an HTTP response.
-```
-$httpGetHeader[Header Key]
-```
-- `Header Key` `(Type: String || Flag: Required)`: The key of the response header to retrieve.
-
 ## HTTP Statuses
 - If the API doesn't return anything after making a request, but you need to know the result, HTTP Statuses can help. You can read more about them [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status).
 ```
