@@ -7,11 +7,11 @@ Triggered upon an interaction being emitted (e.g. a button being clicked).
 
 ## Syntax
 ```
-$onInteraction[Interaction ID]
+$onInteraction[Custom ID]
 ```
 
 ### Parameters
-- `Interaction ID` `(Type: String || Flag: Required)`: The custom/menu/button/interaction ID used during the creation of buttons, menus, text fields, and other components.
+- `Custom ID` `(Type: String || Flag: Required)`: The custom ID assigned to the interaction.
 
 ### Supports
 - **[Buttons](../guides/general/interactions/buttons/aboutButtons.md)**
