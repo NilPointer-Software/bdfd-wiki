@@ -4,12 +4,111 @@
 window.onunload = function () {};
 
 // Syntax highlighting Configuration
+const bdscriptFunctions = [
+	"$abbreviateNumber $abs $activeThreads $addActionRow $addAppEmoji $addAttachment $addAutoModAction $addAutoModKeyword",
+	"$addButtonCV2 $addButton $addChannelSelect $addCheckboxGroupOption $addCheckboxGroup $addCheckbox $addCmdReactions $addContainer",
+	"$addEmoji $addField $addFileUpload $addFile $addForumTag $addImageUpload $addLabel $addMediaGalleryItem",
+	"$addMediaGallery $addMentionableSelect $addMessageReactions $addMessageSticker $addPollAnswer $addRadioGroupOption $addRadioGroup $addReactions",
+	"$addRoleSelect $addSection $addSelectDefaultValue $addSelectMenuOption $addSeparator $addSoundboardSound $addSticker $addStringSelectOption",
+	"$addStringSelect $addTextDisplay $addTextInput $addThumbnail $addTimestamp $addUserSelect $afkChannelID $afkTimeout",
+	"$aiAgent $aiDecideWithCtx $aiDecide $aiQuota $aiWithCtx $ai $allMembersCount $allowMention",
+	"$allowRoleMentions $allowUserMentions $alternativeParsing $and $appEmoji $appendOptionSuggestion $archivedThreads $argCount",
+	"$argsCheck $async $auditLog $authorAvatar $authorID $authorIcon $authorOfMessage $authorURL",
+	"$author $autoCompleteOptionName $autoCompleteOptionValue $autoModExempt $autoModRules $average $awaitFunc $awaitReactions",
+	"$await $ban $banCount $banID $bitwise $blackListIDs $blackListRolesIDs $blackListRoles",
+	"$blackListServers $blackListUsers $boostCount $boostLevel $boosterRoleID $botCommands $botCount $botID",
+	"$botLeave $botListDescription $botListHide $botNode $botOwnerID $botTyping $bulkBan $bulkUnban",
+	"$byteCount $c $calculate $calendarWeek $canvasAttach $canvasAvatar $canvasBlur $canvasCircle",
+	"$canvasCreate $canvasEmoji $canvasGradient $canvasImage $canvasLine $canvasMeasureText $canvasProgressBar $canvasRect",
+	"$canvasText $canvasWrapText $catch $categoryChannels $categoryCount $categoryID $ceil $changeCooldownTime",
+	"$changeUsernameWithID $changeUsername $channelCount $channelData $channelExists $channelID $channelIDFromName $channelInvites",
+	"$channelName $channelNames $channelPerms $channelPosition $channelSendMessage $channelTopic $channelType $channelWebhooks",
+	"$charCount $checkChannelPerms $checkCondition $checkContains $checkUserChannelPerms $checkUserPerms $clamp $clear",
+	"$clearReactions $cloneChannel $closeTicket $colorRole $color $commandFolder $commandName $commandTrigger",
+	"$commandsCount $consumeEntitlement $containerSuppressErrors $convertBase $cooldown $cosine $createAutoModRule $createChannel",
+	"$createEvent $createInvite $createRole $creationDate $cropText $customEmoji $customID $customImageCount",
+	"$customImageExists $customImageURL $customImage $date $day $defer $deleteAppEmoji $deleteAutoModRule",
+	"$deleteChannelPerms $deleteChannelsByName $deleteChannels $deleteCustomImage $deleteEmojis $deleteEvent $deleteFollowUp $deleteForumTag",
+	"$deleteIn $deleteIntegration $deleteInvite $deleteMessage $deleteMessages $deleteRole $deleteSoundboardSound $deleteStickers",
+	"$deletecommand $description $disableInnerSpaceRemoval $disableSpecialEscaping $disconnectMember $discriminator $displayName $divide",
+	"$dm $dmChannelID $editButton $editChannelPerms $editComponents $editEmbedIn $editFollowUp $editIn",
+	"$editMessage $editSelectMenuOption $editSelectMenu $editSplitText $editThread $else $elseif $embedSuppressErrors",
+	"$embeddedURL $emojiData $emojiExists $emojiName $emojisFromMessage $emoteCount $enableDecimals $enabled",
+	"$endPoll $endStage $endasync $endif $endsWith $endtry $ephemeral $error",
+	"$eval $eventData $eventUsers $executionTime $factorial $findChannel $findGuild $findNumbers",
+	"$findRole $findUser $floor $followChannel $followUp $footerIcon $footer $formatDuration",
+	"$forumTags $forwardMessage $gcd $getAttachments $getBanReason $getBotInvite $getChannelSelectChannelCount $getChannelSelectChannelID",
+	"$getChannelSelectChannelIDs $getChannelVar $getCooldown $getCreationDateTimestamp $getCustomStatus $getEmbedData $getInviteInfo $getLeaderboardPosition",
+	"$getLeaderboardValue $getMentionableSelectUserCount $getMentionableSelectUserID $getMentionableSelectUserIDs $getMessage $getMessages $getReactions $getRoleColor",
+	"$getRoleSelectRoleCount $getRoleSelectRoleID $getRoleSelectRoleIDs $getServerInvite $getServerVar $getSlowmode $getStringSelectCount $getStringSelectValue",
+	"$getStringSelectValues $getTextSplitIndex $getTextSplitLength $getTimestamp $getUserSelectUserCount $getUserSelectUserID $getUserSelectUserIDs $getUserStatus",
+	"$getUserVar $getVar $giveRole $globalCooldown $globalUserLeaderboard $guildBanner $guildExists $guildID",
+	"$hasAllRoles $hasAnyRole $hasEntitlement $hasRole $highestRole $highestRoleWithPerms $hostingExpireTime $hour",
+	"$httpAddHeader $httpDelete $httpGetHeader $httpGet $httpPatch $httpPost $httpPut $httpRemoveHeader",
+	"$httpResult $httpStatus $hypesquad $if $ignoreChannels $ignoreLinks $ignoreTriggerCase $image",
+	"$inputValues $input $integrations $interactionData $inviteToSpeak $isAdmin $isBanned $isBoolean",
+	"$isBooster $isBot $isEmojiAnimated $isHoisted $isInteger $isMentionable $isMentioned $isMessageEdited",
+	"$isNSFW $isNumber $isPrime $isSlash $isTicket $isTimedOut $isUserDMEnabled $isValidHex",
+	"$joinSplitText $joinThread $jsonArrayAppendJSON $jsonArrayAppend $jsonArrayCount $jsonArrayFindIndex $jsonArrayFind $jsonArrayIndex",
+	"$jsonArrayPop $jsonArrayRemove $jsonArrayReverse $jsonArrayShift $jsonArraySort $jsonArraySum $jsonArrayUnshiftJSON $jsonArrayUnshift",
+	"$jsonArrayUpdateJSON $jsonArrayUpdate $jsonArrayUpsert $jsonArray $jsonClear $jsonExists $jsonJoinArray $jsonKeys",
+	"$jsonParse $jsonPretty $jsonSetJSON $jsonSetString $jsonSet $jsonStringify $jsonUnset $json",
+	"$kick $kickMention $lastMessageID $lastPinTimestamp $lcm $leaveThread $linesCount $listBans",
+	"$listBoosters $listBots $listSlashCommands $listSum $listTimedOut $listVar $logQuota $log",
+	"$logarithm $lowestRole $lowestRoleWithPerms $mathConstant $max $median $memberData $membersCount",
+	"$mentionedChannels $mentionedRoles $mentioned $message $messageEditedTimestamp $messageID $min $minute",
+	"$modifyBotMember $modifyChannelPerms $modifyChannel $modifyEmoji $modifyEvent $modifyForum $modifyOnboarding $modifyRolePerms",
+	"$modifyRole $modifyServer $modifySticker $modifyVoiceChannel $modifyWelcomeScreen $modulo $month $moveMember",
+	"$multi $mute $newAutoModRule $newModal $newPoll $newSelectMenu $newTicket $nickname",
+	"$noMentionMessage $nodeVersion $nomention $numberSeparator $onboarding $onlyAdmin $onlyBotChannelPerms $onlyBotPerms",
+	"$onlyForCategories $onlyForChannels $onlyForIDs $onlyForRoleIDs $onlyForRoles $onlyForServers $onlyForUsers $onlyIfMessageContains",
+	"$onlyIf $onlyNSFW $onlyPerms $optOff $or $parentID $parseDate $pauseDMs",
+	"$pauseInvites $percentage $pinMessage $ping $pinnedMessages $pollResult $pollVoters $pow",
+	"$premiumExpireTime $progressBar $pruneCount $prune $publishMessage $random $randomCategoryID $randomChannelID",
+	"$randomGuildID $randomInt $randomMention $randomRoleID $randomString $randomText $randomUser $randomUserID",
+	"$randomWeighted $reactionCount $registerGuildCommands $removeAllComponents $removeButtons $removeComponent $removeContains $removeEmoji",
+	"$removeLinks $removeSplitTextElement $removeUserReaction $repeatMessage $replaceText $repliedMessageID $reply $replyIn",
+	"$resetChannelVar $resetServerVar $resetUserVar $responseMode $reverseText $roleCount $roleData $roleExists",
+	"$roleGradient $roleGrant $roleID $roleIcon $roleInfo $roleMembersList $roleName $roleNames",
+	"$rolePerms $rolePosition $romanNumeral $round $rulesChannelID $saveUploadedImage $scriptLanguage $searchMembers",
+	"$searchMessages $second $sendComponents $sendEmbedMessage $sendMessage $sendNotification $sendWebhookComponents $serverChannelExists",
+	"$serverCooldown $serverCount $serverData $serverDeafen $serverDescription $serverEmojis $serverEvents $serverIcon",
+	"$serverInfo $serverInvites $serverLeaderboard $serverMute $serverName $serverNames $serverOwner $serverRegion",
+	"$serverStickers $serverVerificationLvl $serverWidget $setBotStatus $setChannelVar $setMemberFlags $setPostTags $setRolePosition",
+	"$setServerVar $setUserRoles $setUserVar $setVar $setVoiceStatus $shardID $sign $silent",
+	"$sine $skus $slashCommandDescription $slashCommandsCount $slashID $slowmode $sort $soundboardSounds",
+	"$splitText $sqrt $stageTopic $startForumPost $startStage $startThread $startsWith $stickerData",
+	"$stop $sub $sum $suppressEmbeds $suppressErrorLogging $suppressErrors $systemChannelID $takeRole",
+	"$tangent $textSplit $threadAddMember $threadMembers $threadMessageCount $threadRemoveMember $threadUserCount $thumbnail",
+	"$time $timeout $title $toLowercase $toOrdinal $toTitleCase $toUppercase $triggerData",
+	"$trimContent $trimSpace $truncate $try $tts $unban $unbanAll $unbanID",
+	"$unescape $unmute $unpinMessage $unregisterGuildCommands $untimeout $uptime $url $useChannel",
+	"$usedEmoji $userAvatar $userBadges $userBannerColor $userBanner $userData $userEntitlements $userExists",
+	"$userID $userInfo $userJoinedDiscord $userJoined $userLeaderboard $userPerms $userReacted $userRoles",
+	"$userServerAvatar $username $varExistError $varExists $var $variablesCount $voiceChannelID $voiceDeafenAll",
+	"$voiceKickAll $voiceMembers $voiceMoveAll $voiceMuteAll $voicePullAll $voiceUndeafenAll $voiceUnmuteAll $voiceUserCount",
+	"$voiceUserLimit $webhookAvatarURL $webhookColor $webhookContent $webhookCreate $webhookDeleteMessage $webhookDelete $webhookDescription",
+	"$webhookEditMessage $webhookFooter $webhookModify $webhookSend $webhookTitle $webhookUsername $weekday $welcomeScreen",
+	"$year",
+].join(" ");
+const bdscriptFunctionNames = new Set(bdscriptFunctions.split(/\s+/));
+
+hljs.registerLanguage("bdscript", () => ({
+	case_insensitive: false,
+	lexemes: /\$[A-Za-z][A-Za-z0-9_]*/,
+	keywords: { built_in: bdscriptFunctions },
+}));
+
 hljs.configure({
 	tabReplace: "    ", // 4 spaces
 	languages: [], // Languages used for auto-detection
 });
 
 document.querySelectorAll("code").forEach((block) => {
+	const tokens = block.textContent.match(/\$[A-Za-z][A-Za-z0-9_]*/g) || [];
+	if (tokens.some((token) => bdscriptFunctionNames.has(token))) {
+		block.classList.add("language-bdscript");
+	}
 	hljs.highlightBlock(block);
 	block.classList.add("hljs");
 });
