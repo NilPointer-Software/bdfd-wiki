@@ -25,5 +25,5 @@ $addButtonCV2[Button ID/URL/SKU ID;Label;Style;Disabled;Emoji;Action row ID / Se
 ```
 $nomention
 $addActionRow[actionRowID]
-$addButtonCV2[ButtonID;Open guide;primary;yes;👍;actionRowID]
+$addButtonCV2[ButtonID;Open guide;primary;no;👍;actionRowID]
 ```
