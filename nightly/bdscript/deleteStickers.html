@@ -223,19 +223,19 @@ $deleteStickers[;$message[1];$message[2]]
 Deleted the stickers `$message[1]` and `$message[2]`.
 </code></pre>
 <discord-messages>
-    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
         !example old_wave old_cat
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" bot author="BDFD Support" verified>
+    <discord-message role-color="#378afa" author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot verified>
         Deleted the stickers <code>old_wave</code> and <code>old_cat</code>.
     </discord-message>
 </discord-messages>
 <p>When one of the stickers doesn’t exist, the function returns an error and none of the stickers are deleted:</p>
 <discord-messages>
-    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+    <discord-message author="Kuba" role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example old_wave missing_sticker
     </discord-message>
-    <discord-message bot avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" role-color="#378afa" verified>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" role-color="#378afa" verified bot>
         ❌ Function <code>$deleteStickers</code> at <code>2:41</code> returned an error: Sticker 'missing_sticker' not found in the server!
     </discord-message>
 </discord-messages>

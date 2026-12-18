@@ -219,19 +219,19 @@ $moveMember[$authorID;$mentionedChannels[1]]
 Moved you to &lt;#$mentionedChannels[1]&gt;.
 </code></pre>
 <discord-messages>
-    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+    <discord-message role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba">
+        !example <discord-mention type="channel">Music</discord-mention>
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" verified bot author="BDFD Support">
+        Moved you to <discord-mention type="channel">Music</discord-mention>.
+    </discord-message>
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+        ⬆️ Was in the Lounge voice channel, ⬇️ not in voice
+    </discord-message>
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
         !example <discord-mention type="channel">Music</discord-mention>
     </discord-message>
     <discord-message role-color="#378afa" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" author="BDFD Support" bot>
-        Moved you to <discord-mention type="channel">Music</discord-mention>.
-    </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
-        ⬆️ Was in the Lounge voice channel, ⬇️ not in voice
-    </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
-        !example <discord-mention type="channel">Music</discord-mention>
-    </discord-message>
-    <discord-message author="BDFD Support" role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot verified>
         You need to be in a voice channel first.
     </discord-message>
 </discord-messages>
@@ -256,10 +256,10 @@ Moved you to &lt;#$mentionedChannels[1]&gt;.
 <div>
 <p>If the target channel isn’t a voice or stage channel, the function returns an error:</p>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
         !example <discord-mention type="channel">general</discord-mention>
     </discord-message>
-    <discord-message verified bot author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa">
+    <discord-message role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot verified author="BDFD Support">
         ❌ Function <code>$moveMember</code> at <code>3:43</code> returned an error: This is not a voice or stage channel
     </discord-message>
 </discord-messages>

@@ -230,10 +230,10 @@
 The stage in &lt;#$mentionedChannels[1]&gt; is about: $stageTopic[$mentionedChannels[1]]
 </code></pre>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
         !example <discord-mention type="channel">Town Hall</discord-mention>
     </discord-message>
-    <discord-message author="BDFD Support" verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa">
+    <discord-message verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot author="BDFD Support" role-color="#378afa">
         The stage in <discord-mention type="channel">Town Hall</discord-mention> is about: Weekly Q&A
     </discord-message>
 </discord-messages>
@@ -243,10 +243,10 @@ $stageTopic[$mentionedChannels[1];Q&amp;A, part 2]
 Changed the topic of &lt;#$mentionedChannels[1]&gt;.
 </code></pre>
 <discord-messages>
-    <discord-message author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22">
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example <discord-mention type="channel">Town Hall</discord-mention>
     </discord-message>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" author="BDFD Support" bot verified>
+    <discord-message author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa" verified>
         Changed the topic of <discord-mention type="channel">Town Hall</discord-mention>.
     </discord-message>
 </discord-messages>
@@ -271,10 +271,10 @@ Changed the topic of &lt;#$mentionedChannels[1]&gt;.
 <div>
 <p>If the channel isn’t a stage channel, for example a normal voice channel, the function returns an error:</p>
 <discord-messages>
-    <discord-message author="Kuba" role-color="#E67E22" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" author="Kuba" role-color="#E67E22">
         !example <discord-mention type="channel">Lounge</discord-mention>
     </discord-message>
-    <discord-message verified role-color="#378afa" author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot>
+    <discord-message verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" role-color="#378afa" author="BDFD Support" bot>
         ❌ Function <code>$stageTopic</code> at <code>2:80</code> returned an error: This is not a stage channel
     </discord-message>
 </discord-messages>

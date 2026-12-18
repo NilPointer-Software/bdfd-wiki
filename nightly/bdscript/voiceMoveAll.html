@@ -219,10 +219,10 @@ $voiceMoveAll[$mentionedChannels[1];$mentionedChannels[2]]
 Moved everyone from &lt;#$mentionedChannels[1]&gt; to &lt;#$mentionedChannels[2]&gt;.
 </code></pre>
 <discord-messages>
-    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
+    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
         !example <discord-mention type="channel">Lounge</discord-mention> <discord-mention type="channel">Music</discord-mention>
     </discord-message>
-    <discord-message role-color="#378afa" author="BDFD Support" bot verified avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
+    <discord-message bot verified author="BDFD Support" role-color="#378afa" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png">
         Moved everyone from <discord-mention type="channel">Lounge</discord-mention> to <discord-mention type="channel">Music</discord-mention>.
     </discord-message>
 </discord-messages>
@@ -263,10 +263,10 @@ Moved everyone from &lt;#$mentionedChannels[1]&gt; to &lt;#$mentionedChannels[2]
 <div>
 <p>If both channels are the same, the function returns an error:</p>
 <discord-messages>
-    <discord-message avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png" role-color="#E67E22" author="Kuba">
+    <discord-message role-color="#E67E22" author="Kuba" avatar="https://cdn.discordapp.com/avatars/390515191819010058/223b5a30c03c41562492da815990ea43.png">
         !example <discord-mention type="channel">Lounge</discord-mention> <discord-mention type="channel">Lounge</discord-mention>
     </discord-message>
-    <discord-message author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot role-color="#378afa" verified>
+    <discord-message role-color="#378afa" author="BDFD Support" avatar="https://cdn.discordapp.com/avatars/1009018156494368798/612acd98b01ab110615a2524ee2b6360.png" bot verified>
         ❌ Function <code>$voiceMoveAll</code> at <code>3:56</code> returned an error: The source and target channels are the same
     </discord-message>
 </discord-messages>
