@@ -111,7 +111,7 @@ function highlight(scheme) {
 			.replace(/\;/g, styling("semicolonHighlight", scheme))
 			.replace(/\[/g, styling("bracketHighlight", scheme))
 			.replace(/\]/g, styling("bracketHighlight", scheme))
-			.replace(/\$[a-zA-Z]*/g, styling("fallbackHighlight", scheme))
+			.replace(/\$[a-zA-Z0-9]*/g, styling("fallbackHighlight", scheme))
 			.replace(/.*/g, styling("defaultTextHighlight", scheme));
 
 		let keys = Object.keys(scheme.functionsHighlights || {}).sort(
