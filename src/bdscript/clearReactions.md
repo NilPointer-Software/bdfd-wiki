@@ -3,13 +3,13 @@ Removes reactions from the provided message.
 
 ## Syntax
 ```
-$clearReactions[Channel ID;Message ID;Emoji]
+$clearReactions[Channel ID;Message ID;Emoji;...]
 ```
 
 ### Parameters
 - `Channel ID` `(Type: Snowflake || Flag: Required)`: The channel that the message belongs to.
 - `Message ID` `(Type: Snowflake || Flag: Required)`: The message to remove the reaction from.
-- `Emoji` `(Type: Emoji || Flag: Required)`: The emoji to remove from the message. Use `!all` to clear all reactions.
+- `Emoji` `(Type: Emoji || Flag: Required)`: The emoji to remove from the message. Repeat this argument with semicolons to remove multiple emojis. Use `!all` to clear all reactions.
 
 ## Example
 ```

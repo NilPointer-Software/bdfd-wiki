@@ -3,11 +3,12 @@ Returns the square root of the specified number.
 
 ## Syntax
 ```
-$sqrt[Number]
+$sqrt[Number;(Decimals)]
 ```
 
 ### Parameters
 - `Number` `(Type: Integer, Float || Flag: Required)`: The number greater than or equal to 0.
+- `Decimals` `(Type: Integer || Flag: Optional, Emptiable)`: The number of decimal places to use, from 0 to 10. Leave it empty to round the result to a whole number.
 
 ## Example
 ```
@@ -59,7 +60,7 @@ How [`$message`](./message.md) works?
 ```
 
 ```admonish note
-When calculating roots, use [`$enableDecimals[]`](..enableDecimals.md) to get decimal results for numbers like 1, 2, 3, 5, etc...
+Use `Decimals` to control rounding precision. You can also use [`$enableDecimals[]`](..enableDecimals.md) to get decimal results for numbers like 1, 2, 3, and 5.
 ```
 
 <div class=function-playground>

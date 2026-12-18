@@ -23,6 +23,10 @@ Channel names can have a maximum of 100 characters.
   - `voice`
   - `stage`
   - `forum`
+  - `announcement`
+  - `media`
+
+`stage`, `forum`, `announcement`, and `media` channels require a Community server.
 - `Category ID` `(Type: Snowflake || Flag: Optional)`: The category to put the channel in (if applicable).
 >  [How to get the Category ID guide.](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-)
 

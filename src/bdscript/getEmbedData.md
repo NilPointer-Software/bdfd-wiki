@@ -3,14 +3,14 @@ Fetches embed data from the provided message.
 
 ## Syntax
 ```
-$getEmbedData[Channel ID;Message ID;Embed index;Embed property (title/description/footer/color/image/timestamp)]
+$getEmbedData[Channel ID;Message ID;Embed index;Type]
 ```
 
 ### Parameters
 - `Channel ID` `(Type: Snowflake || Flag: Required)`: The channel this message belongs to.
 - `Message ID` `(Type: Snowflake || Flag: Required)`: The message to get this embed data from.
 - `Embed index` `(Type: HowMany || Flag: Required)`: The embed of this message to get data from. Use `1` for the first embed of this message. [(learn more)](../resources/embedIndexes.md)
-- `Embed property` `(Type: Enum || Flag: Required)`: The embed property to return. Embed properties:
+- `Type` `(Type: Enum || Flag: Required)`: The type of embed data to return. Available types:
   - `title` - The title of the embed.
   - `description` - The description of the embed.
   - `footer` - The footer of the embed.

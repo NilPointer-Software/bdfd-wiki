@@ -1,24 +1,29 @@
 # $getInviteInfo
-Returns information about the provided invite code.
+Returns information about the provided invite code or link.
 
 ## Syntax
 ```
-$getInviteInfo[Invite code;Invite property]
+$getInviteInfo[Code/Invite link;Info kind]
 ```
 
 ### Parameters
-- `Invite code` `(Type: String || Flag: Required)`: The invite code to get info about.
-- `Invite property` `(Type: Enum || Flag: Required)`: The information to get about this invite. Invite properties:
+- `Code/Invite link` `(Type: String || Flag: Required)`: The invite code or link to get info about.
+- `Info kind` `(Type: Enum || Flag: Required)`: The information to get about this invite. Available values:
   - `channel` - The channel that this invite is for.
   - `creationDate` - The creation date of this invite.
   - `inviter` - The ID of the user who created this invite.
   - `isTemporary` - Whether or not this invite is temporary.
   - `uses` - How many times this invite has been used.
+  - `maxUses` - The maximum number of times this invite can be used.
+  - `expiresAt` - The expiration time as a Unix timestamp in seconds. Empty if the invite never expires.
+  - `maxAge` - The maximum age of this invite.
+  - `guildID` - The ID of the server this invite is for.
+  - `memberCount` - The server's member count.
 
 ## Example
 ```
 $nomention
-$argsCheck[>1;Please provide a valid invite code!]
+$argsCheck[>1;Please provide a valid invite code or link!]
 $title[Invite Info]
 $description[Uses: $getInviteInfo[$message;uses]
 Channel: $getInviteInfo[$message;channel]

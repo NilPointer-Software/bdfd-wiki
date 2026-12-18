@@ -1,10 +1,17 @@
 # $unbanID
-Unbans a user by using their ID taken from the last argument of the author's message.
+Unbans a user by ID. You can pass the ID directly or use the ID from the last argument of the author's message.
 
 ## Syntax
 ```
 $unbanID
+$unbanID[User ID;(Reason)]
 ```
+
+The parameters below apply to the second syntax. The no-argument syntax uses the ID from the last argument of the author's message.
+
+### Parameters
+- `User ID` `(Type: Snowflake || Flag: Required)`: The ID of the user to unban.
+- `Reason` `(Type: String || Flag: Optional, Emptiable)`: The reason shown in the audit log.
 
 ### Permissions
 Required permissions that the bot must have for this function to work properly :
