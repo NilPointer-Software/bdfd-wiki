@@ -15,3 +15,4 @@ We do not provide support for these tools, so we cannot guarantee their function
 - **[Permissions calculator](https://bdfd-tool.github.io/bdfd-wiki/nightly/tools/permissionscalculator.html)**
 - **[BDScript editor](https://bdfd-tool.github.io/bdfd-wiki/nightly/tools/editor.html)**
 - **[Color utils](https://bdfd-tool.github.io/bdfd-wiki/nightly/tools/color.html)**
+- **[BdfdAPI](https://www.bdfdapi.xyz)** - A free API for Bot Designer For Discord developers, with welcome/rank/leaderboard cards, canvas, captcha, transcripts, reminders, reaction roles and a database. No API key or signup.
