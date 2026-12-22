@@ -47,6 +47,13 @@ $httpAddHeader[Header name;Header value]
 $httpStatus
 ```
 
+## HTTP Response Headers
+- After making a request, you can read a header from the response with `$httpGetHeader`. This is useful for things like rate limit information or checking the content type of the response.
+```
+$httpGetHeader[Header Key]
+```
+> For example, `$httpGetHeader[content-type]` returns the content type of the last response.
+
 ## HTTP Results
 - To return the result of a HTTP method function, you can use `$httpResult`/`$httpResult[]`.
 
